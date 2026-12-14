@@ -26,6 +26,7 @@
 // Window = (CLICK_IDLE_STEPS + 1) steps of 300 ticks each. On this chip a step is ~270 ms
 // (tick ~0.9 ms, see QTY_PER_MIN), so 10 -> ~3.0 s. It would be 0.3 s per step on a true 4 MHz clock.
 #define CLICK_IDLE_STEPS 9 // this is how long it waits after the last button press
+
 #pragma config FOSC = INTRCIO
 #pragma config WDTE = ON
 #pragma config PWRTE = OFF
@@ -57,27 +58,32 @@ volatile unsigned char finalbuzzer = 0;
 volatile int finalbuzzercounter = 0;
 volatile unsigned char buzzeron = 0;
 volatile unsigned char processstarted = 0;
-volatile int longtimecounter= 0;
-volatile int dothemagicofreset= 0;
-int thirdadc= 0;
-int secondadc= 0;
-int currentadc= 0;
+volatile int longtimecounter = 0;
+volatile int dothemagicofreset = 0;
+int thirdadc = 0;
+int secondadc = 0;
+int currentadc = 0;
 int d1 = 0;
 int d2 = 0;
 int d3 = 0;
 int last_adc_state = 0;
 
-// Function to read ADC value from AN0 (GP0)
+// High-priority ADC reading: AN0 (GP0).
+// AN3 (GP4) is enabled as an analog input but is not selected or sampled yet.
 unsigned int Read_Adc(void) {
-    ADCON0bits.GO_nDONE = 1;
+    ADCON0bits.CHS = 0;       // Explicitly select AN0
+    __delay_us(20);           // Acquisition time after selecting AN0
+
+    ADCON0bits.GO_nDONE = 1;  // Start conversion
     while (ADCON0bits.GO_nDONE);
+
     return ((unsigned int)ADRESH << 8) | ADRESL;
 }
 
 // Interrupt Service Routine (ISR)
 void __interrupt() ISR() {
     if (T0IF) {
-        
+
         ledtimer++;
         buttonstimer++;
         adtimer++;
@@ -87,7 +93,7 @@ void __interrupt() ISR() {
             if ((finalquantity - counttime) < 1) {
                 counttime = 0;
                 longtimecounter++;
-                if(longtimecounter >= 144){
+                if (longtimecounter >= 144) {
                     finalquantity = 0;
                     starttimer = 0;
                     if (processstarted == 1) {
@@ -109,7 +115,7 @@ void __interrupt() ISR() {
                 processstarted = 0;
                 finalbuzzercounter = 0;
                 finalbuzzer = 0;
-                while(1);
+                while (1);
             }
         }
 
@@ -118,28 +124,30 @@ void __interrupt() ISR() {
             ledtimer = 0;
             // odd = ON, even = OFF ? guarantees sequence always ends on OFF
             if (processbuttonclicks % 2 == 0) {
-                start    = 0;
+                start = 0;
                 buzzeron = 0;
             } else {
-                start    = 1;
+                start = 1;
                 buzzeron = 1;
             }
         } else if (processbuttonclicks <= 0 && canstartblinking == 1) {
             // ensure outputs are off before starting timer
-            start    = 0;
+            start = 0;
             buzzeron = 0;
             if      (timecontrol == 4) finalquantity = 60 * QTY_PER_MIN; // 60 min = 27,660
             else if (timecontrol == 3) finalquantity = 45 * QTY_PER_MIN; // 45 min = 20,745
             else if (timecontrol == 2) finalquantity = 30 * QTY_PER_MIN; // 30 min = 13,830
             else if (timecontrol == 1) finalquantity = 15 * QTY_PER_MIN; // 15 min = 6,915
             else                       finalquantity = 0;
+
             if (starttimer == 0 && finalbuzzer == 0) {
-                starttimer       = 1;
+                starttimer = 1;
                 canstartblinking = 0;
             }
         }
 
-        if ((start == 1 && starttimer == 0) || (starttimer == 1 && finalquantity != 0) || buzzeron == 1) {
+        if ((start == 1 && starttimer == 0) ||
+            (starttimer == 1 && finalquantity != 0) || buzzeron == 1) {
             LED = 1;
             if (buzzeron == 1) {
                 BUZZER = 1;
@@ -152,45 +160,45 @@ void __interrupt() ISR() {
         }
 
         T0IF = 0;
-        //TMR0 = 6;
+        // TMR0 = 6;
     }
 }
 
 void main(void) {
-    
+
     CMCON = 0x07;
 
-    ANSEL = 0b00100001;
-    ADCON0 = 0b10000001;
+    ANSEL = 0b00101001;  // AN0 + AN3 enabled, Fosc/32
+    ADCON0 = 0b10000001; // Right justified, AN0 selected; ADC enabled
 
-    WPU = 0X00;
+    WPU = 0x00;
     TMR0 = 0;
 
-    // FIX: 0xFF is wrong for rev B ? factory cal value was lost
-    // 0x80 is the center value for PIC12F675 revision B
-    // https://ww1.microchip.com/downloads/en/DeviceDoc/41190G.pdf section 9.2
+    // Factory calibration
     OSCCAL = 0x80;
 
-    OPTION_REG = 0X81;
-    INTCON = 0XE0;
-    TRISIO = 0X03;
+    OPTION_REG = 0x81;
+    INTCON = 0xE0;
+    TRISIO = 0b00010011; // GP0, GP1 and GP4 inputs
 
     for (;;) {
         CLRWDT();
-        
-        if(adtimer >= 20){
-            adtimer   = 0;
-            thirdadc  = secondadc;
+
+        // AN0 is the only channel sampled at present.
+        // The existing sampling cadence is preserved: every 20 Timer0 ticks.
+        if (adtimer >= 20) {
+            adtimer = 0;
+            thirdadc = secondadc;
             secondadc = currentadc;
             currentadc = Read_Adc();
 
             // FIX: proper median of 3
             // https://en.wikipedia.org/wiki/Median_filter
             if ((currentadc >= secondadc && currentadc <= thirdadc) ||
-                (currentadc >= thirdadc  && currentadc <= secondadc))
+                (currentadc >= thirdadc && currentadc <= secondadc))
                 adc_value = currentadc;
             else if ((secondadc >= currentadc && secondadc <= thirdadc) ||
-                     (secondadc >= thirdadc   && secondadc <= currentadc))
+                     (secondadc >= thirdadc && secondadc <= currentadc))
                 adc_value = secondadc;
             else
                 adc_value = thirdadc;
@@ -198,11 +206,12 @@ void main(void) {
             // --- button edge detection at 20ms resolution ---
             // only count on low->high transition, not while held
             int current_adc_state = (adc_value > 70) ? 1 : 0;
+
             // stop button range (adjust to your measured voltage)
             if (adc_value > 20 && adc_value <= 100) {
                 dothemagicofreset = 1;
             }
-            
+
             if (current_adc_state == 1 && last_adc_state == 0) {
                 // start button range
                 if (canstartblinking == 0 && starttimer == 0 && adc_value > 100) {
@@ -212,7 +221,7 @@ void main(void) {
                     // only set window on first click, never reset it mid-sequence
                     if (buttonclicks == 1) {
                         enterbuttontimercounter = 1;
-                        buttonstimer      = 0;
+                        buttonstimer = 0;
                     }
                     if (buttonclicks > 4) buttonclicks = 4;
                 }
@@ -231,20 +240,20 @@ void main(void) {
                 // or at the next step check once the 4th click is in (4 is the maximum) ---
                 if (buttontimercounter > CLICK_IDLE_STEPS || buttonclicks >= 4) {
                     enterbuttontimercounter = 0;
-                    buttontimercounter      = 0;
-                    processbuttonclicks     = 2 * buttonclicks;
-                    timecontrol             = buttonclicks;
-                    buttonclicks            = 0;
-                    ledtimer                = 200; // new line, explained below
-                    canstartblinking        = 1;
+                    buttontimercounter = 0;
+                    processbuttonclicks = 2 * buttonclicks;
+                    timecontrol = buttonclicks;
+                    buttonclicks = 0;
+                    ledtimer = 200; // new line, explained below
+                    canstartblinking = 1;
                 }
             }
         }
 
-        if(dothemagicofreset == 1) {
+        if (dothemagicofreset == 1) {
             // all we do here is lock the microcontroller in a while(1)
             // loop, so the watchdog quickly resets it.
-            while(1);
-        }    
+            while (1);
+        }
     }
 }

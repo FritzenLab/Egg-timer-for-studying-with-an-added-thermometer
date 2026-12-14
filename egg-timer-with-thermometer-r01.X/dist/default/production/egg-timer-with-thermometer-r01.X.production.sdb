@@ -1,0 +1,135 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 12F675 ]
+[d frameptr 0 ]
+"10 D:\Installations\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 D:\Installations\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 D:\Installations\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"73 C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
+[v _Read_Adc Read_Adc `(ui  1 e 2 0 ]
+"84
+[v _ISR ISR `II(v  1 e 1 0 ]
+"167
+[v _main main `(v  1 e 1 0 ]
+"72 D:/Installations/packs/Microchip/PIC10-12Fxxx_DFP/1.7.178/xc8\pic\include\proc/pic12f675.h
+[v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
+"326
+[v _INTCON INTCON `VEuc  1 e 1 @11 ]
+"564
+[v _CMCON CMCON `VEuc  1 e 1 @25 ]
+"623
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+"643
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @31 ]
+[s S22 . 1 `uc 1 ADON 1 0 :1:0 
+`uc 1 GO_nDONE 1 0 :1:1 
+`uc 1 CHS 1 0 :2:2 
+`uc 1 . 1 0 :2:4 
+`uc 1 VCFG 1 0 :1:6 
+`uc 1 ADFM 1 0 :1:7 
+]
+"672
+[s S29 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO_DONE 1 0 :1:1 
+`uc 1 CHS0 1 0 :1:2 
+`uc 1 CHS1 1 0 :1:3 
+]
+[s S34 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 nDONE 1 0 :1:1 
+]
+[s S37 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO 1 0 :1:1 
+]
+[u S40 . 1 `S22 1 . 1 0 `S29 1 . 1 0 `S34 1 . 1 0 `S37 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES40  1 e 1 @31 ]
+"727
+[v _OPTION_REG OPTION_REG `VEuc  1 e 1 @129 ]
+"797
+[v _TRISIO TRISIO `VEuc  1 e 1 @133 ]
+"929
+[v _OSCCAL OSCCAL `VEuc  1 e 1 @144 ]
+"989
+[v _WPU WPU `VEuc  1 e 1 @149 ]
+"1384
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+"1404
+[v _ANSEL ANSEL `VEuc  1 e 1 @159 ]
+"1595
+[v _GP2 GP2 `VEb  1 e 0 @42 ]
+"1604
+[v _GP5 GP5 `VEb  1 e 0 @45 ]
+"1709
+[v _T0IF T0IF `VEb  1 e 0 @90 ]
+"41 C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
+[v _ledtimer ledtimer `VEi  1 e 2 0 ]
+"42
+[v _buttonstimer buttonstimer `VEi  1 e 2 0 ]
+"44
+[v _adtimer adtimer `VEi  1 e 2 0 ]
+"45
+[v _start start `VEuc  1 e 1 0 ]
+"46
+[v _startbutton startbutton `VEuc  1 e 1 0 ]
+"47
+[v _adc_value adc_value `VEui  1 e 2 0 ]
+"48
+[v _canstartblinking canstartblinking `VEuc  1 e 1 0 ]
+"49
+[v _processbuttonclicks processbuttonclicks `VEi  1 e 2 0 ]
+"50
+[v _buttonclicks buttonclicks `VEi  1 e 2 0 ]
+"51
+[v _enterbuttontimercounter enterbuttontimercounter `i  1 e 2 0 ]
+"52
+[v _buttontimercounter buttontimercounter `VEi  1 e 2 0 ]
+"53
+[v _starttimer starttimer `VEuc  1 e 1 0 ]
+"54
+[v _counttime counttime `VEi  1 e 2 0 ]
+"55
+[v _timecontrol timecontrol `VEuc  1 e 1 0 ]
+"56
+[v _finalquantity finalquantity `VEi  1 e 2 0 ]
+"57
+[v _finalbuzzer finalbuzzer `VEuc  1 e 1 0 ]
+"58
+[v _finalbuzzercounter finalbuzzercounter `VEi  1 e 2 0 ]
+"59
+[v _buzzeron buzzeron `VEuc  1 e 1 0 ]
+"60
+[v _processstarted processstarted `VEuc  1 e 1 0 ]
+"61
+[v _longtimecounter longtimecounter `VEi  1 e 2 0 ]
+"62
+[v _dothemagicofreset dothemagicofreset `VEi  1 e 2 0 ]
+"63
+[v _thirdadc thirdadc `i  1 e 2 0 ]
+"64
+[v _secondadc secondadc `i  1 e 2 0 ]
+"65
+[v _currentadc currentadc `i  1 e 2 0 ]
+"69
+[v _last_adc_state last_adc_state `i  1 e 2 0 ]
+"167
+[v _main main `(v  1 e 1 0 ]
+{
+"208
+[v main@current_adc_state current_adc_state `i  1 a 2 10 ]
+"259
+} 0
+"73
+[v _Read_Adc Read_Adc `(ui  1 e 2 0 ]
+{
+"81
+} 0
+"84
+[v _ISR ISR `II(v  1 e 1 0 ]
+{
+"165
+} 0

@@ -3,8 +3,8 @@
     <type>com.microchip.mplab.nbide.embedded.makeproject</type>
     <configuration>
         <data xmlns="http://www.netbeans.org/ns/make-project/1">
-            <name>egg-timer-with-thermometer</name>
-            <creation-uuid>6c646fd7-bda6-47d4-b5b6-8c370d7d0464</creation-uuid>
+            <name>egg-timer-with-thermometer-r01</name>
+            <creation-uuid>6f83af5e-becc-4970-baa1-16aa7a08bffd</creation-uuid>
             <make-project-type>0</make-project-type>
             <sourceEncoding>ISO-8859-1</sourceEncoding>
             <make-dep-projects/>

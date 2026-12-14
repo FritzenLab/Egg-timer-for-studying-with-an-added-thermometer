@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=egg-timer-with-thermometer.X
+PROJECTNAME=egg-timer-with-thermometer-r01.X
 
 # Active Configuration
 DEFAULTCONF=default

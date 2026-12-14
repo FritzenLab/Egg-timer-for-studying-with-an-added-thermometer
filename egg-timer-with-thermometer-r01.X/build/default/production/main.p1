@@ -22,7 +22,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 "672
 [; ;D:/Installations/packs/Microchip/PIC10-12Fxxx_DFP/1.7.178/xc8\pic\include\proc/pic12f675.h: 672: extern volatile ADCON0bits_t ADCON0bits __attribute__((address(0x01F)));
 [v _ADCON0bits `VS40 ~T0 @X0 0 e@31 ]
-"623
+[v F164 `(v ~T0 @X0 1 tf1`ul ]
+"20 D:\Installations\pic\include/builtins.h
+[v __delay `JF164 ~T0 @X0 0 e ]
+[p i __delay ]
+"623 D:/Installations/packs/Microchip/PIC10-12Fxxx_DFP/1.7.178/xc8\pic\include\proc/pic12f675.h
 [; ;D:/Installations/packs/Microchip/PIC10-12Fxxx_DFP/1.7.178/xc8\pic\include\proc/pic12f675.h: 623: extern volatile unsigned char ADRESH __attribute__((address(0x01E)));
 [v _ADRESH `Vuc ~T0 @X0 0 e@30 ]
 "1384
@@ -163,696 +167,698 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1406
 [; ;D:/Installations/packs/Microchip/PIC10-12Fxxx_DFP/1.7.178/xc8\pic\include\proc/pic12f675.h: 1406: __asm("ANSEL equ 09Fh");
 [; <" ANSEL equ 09Fh ;# ">
-"24 main.c
-[; ;main.c: 24: volatile int dothemagicofreset= 0;
-[p x FOSC  =  INTRCIO ]
-"25
-[; ;main.c: 25: int thirdadc= 0;
-[p x WDTE  =  ON ]
-"26
-[; ;main.c: 26: int secondadc= 0;
-[p x PWRTE  =  OFF ]
-"27
-[; ;main.c: 27: int currentadc= 0;
-[p x MCLRE  =  OFF ]
-"28
-[; ;main.c: 28: int d1 = 0;
-[p x BOREN  =  OFF ]
-"29
-[; ;main.c: 29: int d2 = 0;
-[p x CP  =  OFF ]
-"30
+"30 main.c
 [; ;main.c: 30: int d3 = 0;
-[p x CPD  =  OFF ]
+[p x FOSC  =  INTRCIO ]
+"31
+[; ;main.c: 31: int last_adc_state = 0;
+[p x WDTE  =  ON ]
+"32
+[; ;main.c: 32: 
+[p x PWRTE  =  OFF ]
+"33
+[; ;main.c: 33: 
+[p x MCLRE  =  OFF ]
 "34
-[; ;main.c: 34: unsigned int Read_Adc(void) {
+[; ;main.c: 34: 
+[p x BOREN  =  OFF ]
+"35
+[; ;main.c: 35: unsigned int Read_Adc(void) {
+[p x CP  =  OFF ]
+"36
+[; ;main.c: 36:     ADCON0bits.CHS = 0;
+[p x CPD  =  OFF ]
+"40
+[; ;main.c: 40:     while (ADCON0bits.GO_nDONE);
 [v _buttonpressed `i ~T0 @X0 1 e ]
 [i _buttonpressed
 -> 0 `i
 ]
-"35
-[; ;main.c: 35:     ADCON0bits.GO_nDONE = 1;
+"41
+[; ;main.c: 41: 
 [v _ledtimer `Vi ~T0 @X0 1 e ]
 [i _ledtimer
 -> 0 `i
 ]
-"36
-[; ;main.c: 36:     while (ADCON0bits.GO_nDONE);
+"42
+[; ;main.c: 42:     return ((unsigned int)ADRESH << 8) | ADRESL;
 [v _buttonstimer `Vi ~T0 @X0 1 e ]
 [i _buttonstimer
 -> 0 `i
 ]
-"38
-[; ;main.c: 38: }
+"44
+[; ;main.c: 44: 
 [v _adtimer `Vi ~T0 @X0 1 e ]
 [i _adtimer
 -> 0 `i
 ]
-"39
-[; ;main.c: 39: 
+"45
+[; ;main.c: 45: 
 [v _start `Vuc ~T0 @X0 1 e ]
 [i _start
 -> -> 0 `i `uc
 ]
-"40
-[; ;main.c: 40: 
+"46
+[; ;main.c: 46: void __attribute__((picinterrupt(("")))) ISR() {
 [v _startbutton `Vuc ~T0 @X0 1 e ]
 [i _startbutton
 -> -> 0 `i `uc
 ]
-"41
-[; ;main.c: 41: void __attribute__((picinterrupt(("")))) ISR() {
+"47
+[; ;main.c: 47:     if (T0IF) {
 [v _adc_value `Vui ~T0 @X0 1 e ]
 [i _adc_value
 -> -> 0 `i `ui
 ]
-"42
-[; ;main.c: 42:     if (T0IF) {
+"48
+[; ;main.c: 48: 
 [v _canstartblinking `Vuc ~T0 @X0 1 e ]
 [i _canstartblinking
 -> -> 0 `i `uc
 ]
-"43
-[; ;main.c: 43: 
+"49
+[; ;main.c: 49:         ledtimer++;
 [v _processbuttonclicks `Vi ~T0 @X0 1 e ]
 [i _processbuttonclicks
 -> 0 `i
 ]
-"44
-[; ;main.c: 44:         ledtimer++;
+"50
+[; ;main.c: 50:         buttonstimer++;
 [v _buttonclicks `Vi ~T0 @X0 1 e ]
 [i _buttonclicks
 -> 0 `i
 ]
-"45
-[; ;main.c: 45:         buttonstimer++;
+"51
+[; ;main.c: 51:         adtimer++;
 [v _enterbuttontimercounter `i ~T0 @X0 1 e ]
 [i _enterbuttontimercounter
 -> 0 `i
 ]
-"46
-[; ;main.c: 46:         adtimer++;
+"52
+[; ;main.c: 52: 
 [v _buttontimercounter `Vi ~T0 @X0 1 e ]
 [i _buttontimercounter
 -> 0 `i
 ]
-"47
-[; ;main.c: 47: 
+"53
+[; ;main.c: 53:         if (starttimer == 1) {
 [v _starttimer `Vuc ~T0 @X0 1 e ]
 [i _starttimer
 -> -> 0 `i `uc
 ]
-"48
-[; ;main.c: 48:         if (starttimer == 1) {
+"54
+[; ;main.c: 54:             counttime++;
 [v _counttime `Vi ~T0 @X0 1 e ]
 [i _counttime
 -> 0 `i
 ]
-"49
-[; ;main.c: 49:             counttime++;
+"55
+[; ;main.c: 55:             if ((finalquantity - counttime) < 1) {
 [v _timecontrol `Vuc ~T0 @X0 1 e ]
 [i _timecontrol
 -> -> 0 `i `uc
 ]
-"50
-[; ;main.c: 50:             if ((finalquantity - counttime) < 1) {
+"56
+[; ;main.c: 56:                 counttime = 0;
 [v _finalquantity `Vi ~T0 @X0 1 e ]
 [i _finalquantity
 -> 2000 `i
 ]
-"51
-[; ;main.c: 51:                 counttime = 0;
+"57
+[; ;main.c: 57:                 longtimecounter++;
 [v _finalbuzzer `Vuc ~T0 @X0 1 e ]
 [i _finalbuzzer
 -> -> 0 `i `uc
 ]
-"52
-[; ;main.c: 52:                 longtimecounter++;
+"58
+[; ;main.c: 58:                 if (longtimecounter >= 144) {
 [v _finalbuzzercounter `Vi ~T0 @X0 1 e ]
 [i _finalbuzzercounter
 -> 0 `i
 ]
-"53
-[; ;main.c: 53:                 if(longtimecounter >= 144){
+"59
+[; ;main.c: 59:                     finalquantity = 0;
 [v _buzzeron `Vuc ~T0 @X0 1 e ]
 [i _buzzeron
 -> -> 0 `i `uc
 ]
-"54
-[; ;main.c: 54:                     finalquantity = 0;
+"60
+[; ;main.c: 60:                     starttimer = 0;
 [v _processstarted `Vuc ~T0 @X0 1 e ]
 [i _processstarted
 -> -> 0 `i `uc
 ]
-"55
-[; ;main.c: 55:                     starttimer = 0;
+"61
+[; ;main.c: 61:                     if (processstarted == 1) {
 [v _longtimecounter `Vi ~T0 @X0 1 e ]
 [i _longtimecounter
 -> 0 `i
 ]
-"56
-[; ;main.c: 56:                     if (processstarted == 1) {
+"62
+[; ;main.c: 62:                         finalbuzzer = 1;
 [v _dothemagicofreset `Vi ~T0 @X0 1 e ]
 [i _dothemagicofreset
 -> 0 `i
 ]
-"57
-[; ;main.c: 57:                         finalbuzzer = 1;
+"63
+[; ;main.c: 63:                         processstarted = 0;
 [v _thirdadc `i ~T0 @X0 1 e ]
 [i _thirdadc
 -> 0 `i
 ]
-"58
-[; ;main.c: 58:                         processstarted = 0;
+"64
+[; ;main.c: 64:                     }
 [v _secondadc `i ~T0 @X0 1 e ]
 [i _secondadc
 -> 0 `i
 ]
-"59
-[; ;main.c: 59:                     }
+"65
+[; ;main.c: 65:                 }
 [v _currentadc `i ~T0 @X0 1 e ]
 [i _currentadc
 -> 0 `i
 ]
-"60
-[; ;main.c: 60:                 }
+"66
+[; ;main.c: 66:             }
 [v _d1 `i ~T0 @X0 1 e ]
 [i _d1
 -> 0 `i
 ]
-"61
-[; ;main.c: 61:             }
+"67
+[; ;main.c: 67:         }
 [v _d2 `i ~T0 @X0 1 e ]
 [i _d2
 -> 0 `i
 ]
-"62
-[; ;main.c: 62:         }
+"68
+[; ;main.c: 68: 
 [v _d3 `i ~T0 @X0 1 e ]
 [i _d3
 -> 0 `i
 ]
-"63
-[; ;main.c: 63: 
+"69
+[; ;main.c: 69:         if (finalbuzzer == 1) {
 [v _last_adc_state `i ~T0 @X0 1 e ]
 [i _last_adc_state
 -> 0 `i
 ]
-"66
-[; ;main.c: 66:             canstartblinking = 0;
+"73
+[; ;main.c: 73:                 buzzeron = 1;
 [v _Read_Adc `(ui ~T0 @X0 1 ef ]
 {
 [e :U _Read_Adc ]
 [f ]
-"67
-[; ;main.c: 67:             if (finalbuzzercounter <= 1000) {
+"74
+[; ;main.c: 74:             } else {
+[e = . . _ADCON0bits 0 2 -> -> 0 `i `uc ]
+"75
+[; ;main.c: 75:                 buzzeron = 0;
+[e ( __delay (1 -> * -> -> 20 `i `d / -> -> 4000000 `l `d .4000000.0 `ul ]
+"77
+[; ;main.c: 77:                 processstarted = 0;
 [e = . . _ADCON0bits 0 1 -> -> 1 `i `uc ]
-"68
-[; ;main.c: 68:                 buzzeron = 1;
-[e $U 86  ]
-[e :U 87 ]
-[e :U 86 ]
-[e $ != -> . . _ADCON0bits 0 1 `i -> 0 `i 87  ]
+"78
+[; ;main.c: 78:                 finalbuzzercounter = 0;
+[e $U 88  ]
+[e :U 89 ]
 [e :U 88 ]
-"69
-[; ;main.c: 69:             } else {
+[e $ != -> . . _ADCON0bits 0 1 `i -> 0 `i 89  ]
+[e :U 90 ]
+"80
+[; ;main.c: 80:                 while (1);
 [e ) | << -> _ADRESH `ui -> 8 `i -> _ADRESL `ui ]
-[e $UE 85  ]
-"70
-[; ;main.c: 70:                 buzzeron = 0;
-[e :UE 85 ]
+[e $UE 87  ]
+"81
+[; ;main.c: 81:             }
+[e :UE 87 ]
 }
 [v $root$_ISR `(v ~T0 @X0 0 e ]
-"73
-[; ;main.c: 73:                 finalbuzzercounter = 0;
+"84
+[; ;main.c: 84:         if (ledtimer >= 200 && processbuttonclicks > 0 && canstartblinking == 1) {
 [v _ISR `(v ~T1 @X0 1 ef ]
 {
 [e :U _ISR ]
 [f ]
-"74
-[; ;main.c: 74:                 finalbuzzer = 0;
-[e $ ! _T0IF 90  ]
-{
-"76
-[; ;main.c: 76:             }
-[e ++ _ledtimer -> -> 1 `i `Vi ]
-"77
-[; ;main.c: 77:         }
-[e ++ _buttonstimer -> -> 1 `i `Vi ]
-"78
-[; ;main.c: 78: 
-[e ++ _adtimer -> -> 1 `i `Vi ]
-"80
-[; ;main.c: 80:             processbuttonclicks--;
-[e $ ! == -> _starttimer `i -> 1 `i 91  ]
-{
-"81
-[; ;main.c: 81:             ledtimer = 0;
-[e ++ _counttime -> -> 1 `i `Vi ]
-"82
-[; ;main.c: 82: 
-[e $ ! < - _finalquantity _counttime -> 1 `i 92  ]
-{
-"83
-[; ;main.c: 83:             if (processbuttonclicks % 2 == 0) {
-[e = _counttime -> 0 `i ]
-"84
-[; ;main.c: 84:                 start = 0;
-[e ++ _longtimecounter -> -> 1 `i `Vi ]
 "85
-[; ;main.c: 85:                 buzzeron = 0;
-[e $ ! >= _longtimecounter -> 144 `i 93  ]
+[; ;main.c: 85:             processbuttonclicks--;
+[e $ ! _T0IF 92  ]
 {
-"86
-[; ;main.c: 86:             } else {
-[e = _finalquantity -> 0 `i ]
 "87
-[; ;main.c: 87:                 start = 1;
-[e = _starttimer -> -> 0 `i `uc ]
+[; ;main.c: 87: 
+[e ++ _ledtimer -> -> 1 `i `Vi ]
 "88
-[; ;main.c: 88:                 buzzeron = 1;
-[e $ ! == -> _processstarted `i -> 1 `i 94  ]
-{
+[; ;main.c: 88:             if (processbuttonclicks % 2 == 0) {
+[e ++ _buttonstimer -> -> 1 `i `Vi ]
 "89
-[; ;main.c: 89:             }
-[e = _finalbuzzer -> -> 1 `i `uc ]
-"90
-[; ;main.c: 90:         } else if (processbuttonclicks <= 0 && canstartblinking == 1) {
-[e = _processstarted -> -> 0 `i `uc ]
+[; ;main.c: 89:                 start = 0;
+[e ++ _adtimer -> -> 1 `i `Vi ]
 "91
-[; ;main.c: 91: 
-}
-[e :U 94 ]
+[; ;main.c: 91:             } else {
+[e $ ! == -> _starttimer `i -> 1 `i 93  ]
+{
 "92
-[; ;main.c: 92:             start = 0;
-}
-[e :U 93 ]
+[; ;main.c: 92:                 start = 1;
+[e ++ _counttime -> -> 1 `i `Vi ]
 "93
-[; ;main.c: 93:             buzzeron = 0;
-}
-[e :U 92 ]
+[; ;main.c: 93:                 buzzeron = 1;
+[e $ ! < - _finalquantity _counttime -> 1 `i 94  ]
+{
 "94
-[; ;main.c: 94:             if (timecontrol == 4) finalquantity = 60 * 461;
-}
-[e :U 91 ]
+[; ;main.c: 94:             }
+[e = _counttime -> 0 `i ]
+"95
+[; ;main.c: 95:         } else if (processbuttonclicks <= 0 && canstartblinking == 1) {
+[e ++ _longtimecounter -> -> 1 `i `Vi ]
 "96
-[; ;main.c: 96:             else if (timecontrol == 2) finalquantity = 30 * 461;
-[e $ ! == -> _finalbuzzer `i -> 1 `i 95  ]
+[; ;main.c: 96: 
+[e $ ! >= _longtimecounter -> 144 `i 95  ]
 {
 "97
-[; ;main.c: 97:             else if (timecontrol == 1) finalquantity = 15 * 461;
-[e ++ _finalbuzzercounter -> -> 1 `i `Vi ]
+[; ;main.c: 97:             start = 0;
+[e = _finalquantity -> 0 `i ]
 "98
-[; ;main.c: 98:             else finalquantity = 0;
-[e = _canstartblinking -> -> 0 `i `uc ]
+[; ;main.c: 98:             buzzeron = 0;
+[e = _starttimer -> -> 0 `i `uc ]
 "99
-[; ;main.c: 99:             if (starttimer == 0 && finalbuzzer == 0) {
-[e $ ! <= _finalbuzzercounter -> 1000 `i 96  ]
+[; ;main.c: 99:             if (timecontrol == 4) finalquantity = 60 * 461;
+[e $ ! == -> _processstarted `i -> 1 `i 96  ]
 {
 "100
-[; ;main.c: 100:                 starttimer = 1;
-[e = _buzzeron -> -> 1 `i `uc ]
+[; ;main.c: 100:             else if (timecontrol == 3) finalquantity = 45 * 461;
+[e = _finalbuzzer -> -> 1 `i `uc ]
 "101
-[; ;main.c: 101:                 canstartblinking = 0;
-}
-[e $U 97  ]
-[e :U 96 ]
-{
-"102
-[; ;main.c: 102:             }
-[e = _buzzeron -> -> 0 `i `uc ]
-"103
-[; ;main.c: 103:         }
-[e = _processbuttonclicks -> 0 `i ]
-"104
-[; ;main.c: 104: 
+[; ;main.c: 101:             else if (timecontrol == 2) finalquantity = 30 * 461;
 [e = _processstarted -> -> 0 `i `uc ]
-"105
-[; ;main.c: 105:         if ((start == 1 && starttimer == 0) || (starttimer == 1 && finalquantity != 0) || buzzeron == 1) {
-[e = _finalbuzzercounter -> 0 `i ]
-"106
-[; ;main.c: 106:             GP5 = 1;
-[e = _finalbuzzer -> -> 0 `i `uc ]
-"107
-[; ;main.c: 107:             if (buzzeron == 1) {
-[e :U 99 ]
-[e :U 98 ]
-[e $U 99  ]
-[e :U 100 ]
-"108
-[; ;main.c: 108:                 GP2 = 1;
+"102
+[; ;main.c: 102:             else if (timecontrol == 1) finalquantity = 15 * 461;
 }
-[e :U 97 ]
-"109
-[; ;main.c: 109:             } else {
+[e :U 96 ]
+"103
+[; ;main.c: 103:             else finalquantity = 0;
 }
 [e :U 95 ]
+"104
+[; ;main.c: 104: 
+}
+[e :U 94 ]
+"105
+[; ;main.c: 105:             if (starttimer == 0 && finalbuzzer == 0) {
+}
+[e :U 93 ]
+"107
+[; ;main.c: 107:                 canstartblinking = 0;
+[e $ ! == -> _finalbuzzer `i -> 1 `i 97  ]
+{
+"108
+[; ;main.c: 108:             }
+[e ++ _finalbuzzercounter -> -> 1 `i `Vi ]
+"109
+[; ;main.c: 109:         }
+[e = _canstartblinking -> -> 0 `i `uc ]
+"110
+[; ;main.c: 110: 
+[e $ ! <= _finalbuzzercounter -> 1000 `i 98  ]
+{
 "111
-[; ;main.c: 111:             }
-[e $ ! && && >= _ledtimer -> 200 `i > _processbuttonclicks -> 0 `i == -> _canstartblinking `i -> 1 `i 101  ]
-{
-"112
-[; ;main.c: 112:         } else {
-[e -- _processbuttonclicks -> -> 1 `i `Vi ]
-"113
-[; ;main.c: 113:             GP5 = 0;
-[e = _ledtimer -> 0 `i ]
-"115
-[; ;main.c: 115:         }
-[e $ ! == % _processbuttonclicks -> 2 `i -> 0 `i 102  ]
-{
-"116
-[; ;main.c: 116: 
-[e = _start -> -> 0 `i `uc ]
-"117
-[; ;main.c: 117:         T0IF = 0;
-[e = _buzzeron -> -> 0 `i `uc ]
-"118
-[; ;main.c: 118: 
-}
-[e $U 103  ]
-[e :U 102 ]
-{
-"119
-[; ;main.c: 119:     }
-[e = _start -> -> 1 `i `uc ]
-"120
-[; ;main.c: 120: }
+[; ;main.c: 111:         if ((start == 1 && starttimer == 0) ||
 [e = _buzzeron -> -> 1 `i `uc ]
-"121
-[; ;main.c: 121: 
+"112
+[; ;main.c: 112:             (starttimer == 1 && finalquantity != 0) || buzzeron == 1) {
 }
-[e :U 103 ]
-"122
-[; ;main.c: 122: void main(void) {
-}
-[e $U 104  ]
-[e :U 101 ]
-[e $ ! && <= _processbuttonclicks -> 0 `i == -> _canstartblinking `i -> 1 `i 105  ]
+[e $U 99  ]
+[e :U 98 ]
 {
-"124
-[; ;main.c: 124:     CMCON = 0x07;
-[e = _start -> -> 0 `i `uc ]
-"125
-[; ;main.c: 125: 
+"113
+[; ;main.c: 113:             GP5 = 1;
 [e = _buzzeron -> -> 0 `i `uc ]
+"114
+[; ;main.c: 114:             if (buzzeron == 1) {
+[e = _processbuttonclicks -> 0 `i ]
+"115
+[; ;main.c: 115:                 GP2 = 1;
+[e = _processstarted -> -> 0 `i `uc ]
+"116
+[; ;main.c: 116:             } else {
+[e = _finalbuzzercounter -> 0 `i ]
+"117
+[; ;main.c: 117:                 GP2 = 0;
+[e = _finalbuzzer -> -> 0 `i `uc ]
+"118
+[; ;main.c: 118:             }
+[e :U 101 ]
+[e :U 100 ]
+[e $U 101  ]
+[e :U 102 ]
+"119
+[; ;main.c: 119:         } else {
+}
+[e :U 99 ]
+"120
+[; ;main.c: 120:             GP5 = 0;
+}
+[e :U 97 ]
+"122
+[; ;main.c: 122:         }
+[e $ ! && && >= _ledtimer -> 200 `i > _processbuttonclicks -> 0 `i == -> _canstartblinking `i -> 1 `i 103  ]
+{
+"123
+[; ;main.c: 123: 
+[e -- _processbuttonclicks -> -> 1 `i `Vi ]
+"124
+[; ;main.c: 124:         T0IF = 0;
+[e = _ledtimer -> 0 `i ]
 "126
-[; ;main.c: 126:     ANSEL = 0b00100001;
-[e $ ! == -> _timecontrol `i -> 4 `i 106  ]
-[e = _finalquantity * -> 60 `i -> 461 `i ]
-[e $U 107  ]
+[; ;main.c: 126:     }
+[e $ ! == % _processbuttonclicks -> 2 `i -> 0 `i 104  ]
+{
 "127
-[; ;main.c: 127:     ADCON0 = 0b10000001;
-[e :U 106 ]
-[e $ ! == -> _timecontrol `i -> 3 `i 108  ]
-[e = _finalquantity * -> 45 `i -> 461 `i ]
-[e $U 109  ]
+[; ;main.c: 127: }
+[e = _start -> -> 0 `i `uc ]
 "128
 [; ;main.c: 128: 
-[e :U 108 ]
-[e $ ! == -> _timecontrol `i -> 2 `i 110  ]
-[e = _finalquantity * -> 30 `i -> 461 `i ]
-[e $U 111  ]
+[e = _buzzeron -> -> 0 `i `uc ]
 "129
-[; ;main.c: 129:     WPU = 0X00;
-[e :U 110 ]
-[e $ ! == -> _timecontrol `i -> 1 `i 112  ]
-[e = _finalquantity * -> 15 `i -> 461 `i ]
-[e $U 113  ]
+[; ;main.c: 129: void main(void) {
+}
+[e $U 105  ]
+[e :U 104 ]
+{
 "130
-[; ;main.c: 130:     TMR0 = 0;
+[; ;main.c: 130: 
+[e = _start -> -> 1 `i `uc ]
+"131
+[; ;main.c: 131:     CMCON = 0x07;
+[e = _buzzeron -> -> 1 `i `uc ]
+"132
+[; ;main.c: 132: 
+}
+[e :U 105 ]
+"133
+[; ;main.c: 133:     ANSEL = 0b00101001;
+}
+[e $U 106  ]
+[e :U 103 ]
+[e $ ! && <= _processbuttonclicks -> 0 `i == -> _canstartblinking `i -> 1 `i 107  ]
+{
+"135
+[; ;main.c: 135: 
+[e = _start -> -> 0 `i `uc ]
+"136
+[; ;main.c: 136:     WPU = 0x00;
+[e = _buzzeron -> -> 0 `i `uc ]
+"137
+[; ;main.c: 137:     TMR0 = 0;
+[e $ ! == -> _timecontrol `i -> 4 `i 108  ]
+[e = _finalquantity * -> 60 `i -> 461 `i ]
+[e $U 109  ]
+"138
+[; ;main.c: 138: 
+[e :U 108 ]
+[e $ ! == -> _timecontrol `i -> 3 `i 110  ]
+[e = _finalquantity * -> 45 `i -> 461 `i ]
+[e $U 111  ]
+"139
+[; ;main.c: 139: 
+[e :U 110 ]
+[e $ ! == -> _timecontrol `i -> 2 `i 112  ]
+[e = _finalquantity * -> 30 `i -> 461 `i ]
+[e $U 113  ]
+"140
+[; ;main.c: 140:     OSCCAL = 0x80;
 [e :U 112 ]
+[e $ ! == -> _timecontrol `i -> 1 `i 114  ]
+[e = _finalquantity * -> 15 `i -> 461 `i ]
+[e $U 115  ]
+"141
+[; ;main.c: 141: 
+[e :U 114 ]
 [e = _finalquantity -> 0 `i ]
+[e :U 115 ]
 [e :U 113 ]
 [e :U 111 ]
 [e :U 109 ]
-[e :U 107 ]
-"131
-[; ;main.c: 131: 
-[e $ ! && == -> _starttimer `i -> 0 `i == -> _finalbuzzer `i -> 0 `i 114  ]
-{
-"132
-[; ;main.c: 132: 
-[e = _starttimer -> -> 1 `i `uc ]
-"133
-[; ;main.c: 133: 
-[e = _canstartblinking -> -> 0 `i `uc ]
-"134
-[; ;main.c: 134: 
-}
-[e :U 114 ]
-"135
-[; ;main.c: 135:     OSCCAL = 0x80;
-}
-[e :U 105 ]
-[e :U 104 ]
-"137
-[; ;main.c: 137:     OPTION_REG = 0X81;
-[e $ ! || || && == -> _start `i -> 1 `i == -> _starttimer `i -> 0 `i && == -> _starttimer `i -> 1 `i != _finalquantity -> 0 `i == -> _buzzeron `i -> 1 `i 115  ]
-{
-"138
-[; ;main.c: 138:     INTCON = 0XE0;
-[e = _GP5 -> -> 1 `i `b ]
-"139
-[; ;main.c: 139:     TRISIO = 0X03;
-[e $ ! == -> _buzzeron `i -> 1 `i 116  ]
-{
-"140
-[; ;main.c: 140: 
-[e = _GP2 -> -> 1 `i `b ]
-"141
-[; ;main.c: 141:     for (;;) {
-}
-[e $U 117  ]
-[e :U 116 ]
-{
-"142
-[; ;main.c: 142:         __asm("clrwdt");
-[e = _GP2 -> -> 0 `i `b ]
 "143
-[; ;main.c: 143: 
-}
-[e :U 117 ]
-"144
-[; ;main.c: 144:         if(adtimer >= 20){
-}
-[e $U 118  ]
-[e :U 115 ]
+[; ;main.c: 143:     INTCON = 0xE0;
+[e $ ! && == -> _starttimer `i -> 0 `i == -> _finalbuzzer `i -> 0 `i 116  ]
 {
+"144
+[; ;main.c: 144:     TRISIO = 0b00010011;
+[e = _starttimer -> -> 1 `i `uc ]
 "145
-[; ;main.c: 145:             adtimer = 0;
-[e = _GP5 -> -> 0 `i `b ]
+[; ;main.c: 145: 
+[e = _canstartblinking -> -> 0 `i `uc ]
 "146
-[; ;main.c: 146:             thirdadc = secondadc;
-[e = _GP2 -> -> 0 `i `b ]
-"147
-[; ;main.c: 147:             secondadc = currentadc;
+[; ;main.c: 146:     for (;;) {
 }
-[e :U 118 ]
+[e :U 116 ]
+"147
+[; ;main.c: 147:         __asm("clrwdt");
+}
+[e :U 107 ]
+[e :U 106 ]
 "149
 [; ;main.c: 149: 
-[e = _T0IF -> -> 0 `i `b ]
+[e $ ! || || && == -> _start `i -> 1 `i == -> _starttimer `i -> 0 `i && == -> _starttimer `i -> 1 `i != _finalquantity -> 0 `i == -> _buzzeron `i -> 1 `i 117  ]
+"150
+[; ;main.c: 150: 
+{
 "151
-[; ;main.c: 151: 
-}
-[e :U 90 ]
+[; ;main.c: 151:         if (adtimer >= 20) {
+[e = _GP5 -> -> 1 `i `b ]
 "152
-[; ;main.c: 152:             if ((currentadc >= secondadc && currentadc <= thirdadc) ||
-[e :UE 89 ]
+[; ;main.c: 152:             adtimer = 0;
+[e $ ! == -> _buzzeron `i -> 1 `i 118  ]
+{
+"153
+[; ;main.c: 153:             thirdadc = secondadc;
+[e = _GP2 -> -> 1 `i `b ]
+"154
+[; ;main.c: 154:             secondadc = currentadc;
+}
+[e $U 119  ]
+[e :U 118 ]
+{
+"155
+[; ;main.c: 155:             currentadc = Read_Adc();
+[e = _GP2 -> -> 0 `i `b ]
+"156
+[; ;main.c: 156: 
+}
+[e :U 119 ]
+"157
+[; ;main.c: 157: 
+}
+[e $U 120  ]
+[e :U 117 ]
+{
+"158
+[; ;main.c: 158: 
+[e = _GP5 -> -> 0 `i `b ]
+"159
+[; ;main.c: 159:             if ((currentadc >= secondadc && currentadc <= thirdadc) ||
+[e = _GP2 -> -> 0 `i `b ]
+"160
+[; ;main.c: 160:                 (currentadc >= thirdadc && currentadc <= secondadc))
+}
+[e :U 120 ]
+"162
+[; ;main.c: 162:             else if ((secondadc >= currentadc && secondadc <= thirdadc) ||
+[e = _T0IF -> -> 0 `i `b ]
+"164
+[; ;main.c: 164:                 adc_value = secondadc;
+}
+[e :U 92 ]
+"165
+[; ;main.c: 165:             else
+[e :UE 91 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"154
-[; ;main.c: 154:                 adc_value = currentadc;
+"167
+[; ;main.c: 167: 
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"156
-[; ;main.c: 156:                      (secondadc >= thirdadc && secondadc <= currentadc))
-[e = _CMCON -> -> 7 `i `uc ]
-"158
-[; ;main.c: 158:             else
-[e = _ANSEL -> -> 33 `i `uc ]
-"159
-[; ;main.c: 159:                 adc_value = thirdadc;
-[e = _ADCON0 -> -> 129 `i `uc ]
-"161
-[; ;main.c: 161: 
-[e = _WPU -> -> 0 `i `uc ]
-"162
-[; ;main.c: 162: 
-[e = _TMR0 -> -> 0 `i `uc ]
-"167
-[; ;main.c: 167:             }
-[e = _OSCCAL -> -> 128 `i `uc ]
 "169
-[; ;main.c: 169:             if (current_adc_state == 1 && last_adc_state == 0) {
-[e = _OPTION_REG -> -> 129 `i `uc ]
-"170
-[; ;main.c: 170: 
-[e = _INTCON -> -> 224 `i `uc ]
+[; ;main.c: 169: 
+[e = _CMCON -> -> 7 `i `uc ]
 "171
-[; ;main.c: 171:                 if (canstartblinking == 0 && starttimer == 0 && adc_value > 100) {
-[e = _TRISIO -> -> 3 `i `uc ]
-"173
-[; ;main.c: 173:                     processstarted = 1;
-{
-[e :U 120 ]
-{
+[; ;main.c: 171: 
+[e = _ANSEL -> -> 41 `i `uc ]
+"172
+[; ;main.c: 172: 
+[e = _ADCON0 -> -> 129 `i `uc ]
 "174
-[; ;main.c: 174: 
-[; <" clrwdt ;# ">
-"176
-[; ;main.c: 176:                     if (buttonclicks == 1) {
-[e $ ! >= _adtimer -> 20 `i 123  ]
-{
-"177
-[; ;main.c: 177:                         enterbuttontimercounter = 1;
-[e = _adtimer -> 0 `i ]
+[; ;main.c: 174:                 dothemagicofreset = 1;
+[e = _WPU -> -> 0 `i `uc ]
+"175
+[; ;main.c: 175:             }
+[e = _TMR0 -> -> 0 `i `uc ]
 "178
-[; ;main.c: 178:                         buttonstimer = 0;
-[e = _thirdadc _secondadc ]
-"179
-[; ;main.c: 179:                     }
-[e = _secondadc _currentadc ]
+[; ;main.c: 178: 
+[e = _OSCCAL -> -> 128 `i `uc ]
 "180
-[; ;main.c: 180:                     if (buttonclicks > 4) buttonclicks = 4;
-[e = _currentadc -> ( _Read_Adc ..  `i ]
+[; ;main.c: 180:                     buttonclicks++;
+[e = _OPTION_REG -> -> 129 `i `uc ]
+"181
+[; ;main.c: 181:                     processstarted = 1;
+[e = _INTCON -> -> 224 `i `uc ]
+"182
+[; ;main.c: 182: 
+[e = _TRISIO -> -> 19 `i `uc ]
 "184
-[; ;main.c: 184:         }
-[e $ ! || && >= _currentadc _secondadc <= _currentadc _thirdadc && >= _currentadc _thirdadc <= _currentadc _secondadc 124  ]
-"186
-[; ;main.c: 186:         if (buttonstimer >= 300) {
-[e = _adc_value -> _currentadc `ui ]
-[e $U 125  ]
-"187
-[; ;main.c: 187:             buttonstimer = 0;
-[e :U 124 ]
-[e $ ! || && >= _secondadc _currentadc <= _secondadc _thirdadc && >= _secondadc _thirdadc <= _secondadc _currentadc 126  ]
+[; ;main.c: 184:                     if (buttonclicks == 1) {
+{
+[e :U 122 ]
+{
+"185
+[; ;main.c: 185:                         enterbuttontimercounter = 1;
+[; <" clrwdt ;# ">
 "189
-[; ;main.c: 189: 
-[e = _adc_value -> _secondadc `ui ]
-[e $U 127  ]
+[; ;main.c: 189:                 }
+[e $ ! >= _adtimer -> 20 `i 125  ]
+{
 "190
-[; ;main.c: 190:             if (enterbuttontimercounter == 1) {
-[e :U 126 ]
+[; ;main.c: 190:             }
+[e = _adtimer -> 0 `i ]
 "191
-[; ;main.c: 191:                 buttontimercounter++;
+[; ;main.c: 191:             last_adc_state = current_adc_state;
+[e = _thirdadc _secondadc ]
+"192
+[; ;main.c: 192:         }
+[e = _secondadc _currentadc ]
+"193
+[; ;main.c: 193: 
+[e = _currentadc -> ( _Read_Adc ..  `i ]
+"197
+[; ;main.c: 197: 
+[e $ ! || && >= _currentadc _secondadc <= _currentadc _thirdadc && >= _currentadc _thirdadc <= _currentadc _secondadc 126  ]
+"199
+[; ;main.c: 199:                 buttontimercounter++;
+[e = _adc_value -> _currentadc `ui ]
+[e $U 127  ]
+"200
+[; ;main.c: 200: 
+[e :U 126 ]
+[e $ ! || && >= _secondadc _currentadc <= _secondadc _thirdadc && >= _secondadc _thirdadc <= _secondadc _currentadc 128  ]
+"202
+[; ;main.c: 202: 
+[e = _adc_value -> _secondadc `ui ]
+[e $U 129  ]
+"203
+[; ;main.c: 203:                 if (buttontimercounter > 9 || buttonclicks >= 4) {
+[e :U 128 ]
+"204
+[; ;main.c: 204:                     enterbuttontimercounter = 0;
 [e = _adc_value -> _thirdadc `ui ]
+[e :U 129 ]
 [e :U 127 ]
-[e :U 125 ]
-"195
-[; ;main.c: 195:                 if (buttontimercounter > 9 || buttonclicks >= 4) {
+"208
+[; ;main.c: 208:                     buttonclicks = 0;
 [v _current_adc_state `i ~T0 @X0 1 a ]
 [e = _current_adc_state ? > _adc_value -> -> 70 `i `ui : -> 1 `i -> 0 `i ]
-"197
-[; ;main.c: 197:                     buttontimercounter = 0;
-[e $ ! && > _adc_value -> -> 20 `i `ui <= _adc_value -> -> 100 `i `ui 128  ]
-{
-"198
-[; ;main.c: 198:                     processbuttonclicks = 2 * buttonclicks;
-[e = _dothemagicofreset -> 1 `i ]
-"199
-[; ;main.c: 199:                     timecontrol = buttonclicks;
-}
-[e :U 128 ]
-"201
-[; ;main.c: 201:                     ledtimer = 200;
-[e $ ! && == _current_adc_state -> 1 `i == _last_adc_state -> 0 `i 129  ]
-{
-"203
-[; ;main.c: 203:                 }
-[e $ ! && && == -> _canstartblinking `i -> 0 `i == -> _starttimer `i -> 0 `i > _adc_value -> -> 100 `i `ui 130  ]
-{
-"204
-[; ;main.c: 204:             }
-[e ++ _buttonclicks -> -> 1 `i `Vi ]
-"205
-[; ;main.c: 205:         }
-[e = _processstarted -> -> 1 `i `uc ]
-"208
-[; ;main.c: 208: 
-[e $ ! == _buttonclicks -> 1 `i 131  ]
-{
-"209
-[; ;main.c: 209: 
-[e = _enterbuttontimercounter -> 1 `i ]
-"210
-[; ;main.c: 210:             while(1);
-[e = _buttonstimer -> 0 `i ]
 "211
-[; ;main.c: 211:         }
-}
-[e :U 131 ]
+[; ;main.c: 211:                 }
+[e $ ! && > _adc_value -> -> 20 `i `ui <= _adc_value -> -> 100 `i `ui 130  ]
+{
 "212
-[; ;main.c: 212:     }
-[e $ ! > _buttonclicks -> 4 `i 132  ]
-[e = _buttonclicks -> 4 `i ]
-[e :U 132 ]
+[; ;main.c: 212:             }
+[e = _dothemagicofreset -> 1 `i ]
 "213
-[; ;main.c: 213: }
+[; ;main.c: 213:         }
 }
 [e :U 130 ]
-"214
-}
-[e :U 129 ]
 "215
-[e = _last_adc_state _current_adc_state ]
-"216
-}
-[e :U 123 ]
-"218
-[e $ ! >= _buttonstimer -> 300 `i 133  ]
+[; ;main.c: 215:         if (dothemagicofreset == 1) {
+[e $ ! && == _current_adc_state -> 1 `i == _last_adc_state -> 0 `i 131  ]
 {
+"217
+[; ;main.c: 217: 
+[e $ ! && && == -> _canstartblinking `i -> 0 `i == -> _starttimer `i -> 0 `i > _adc_value -> -> 100 `i `ui 132  ]
+{
+"218
+[; ;main.c: 218:             while (1);
+[e ++ _buttonclicks -> -> 1 `i `Vi ]
 "219
-[e = _buttonstimer -> 0 `i ]
+[; ;main.c: 219:         }
+[e = _processstarted -> -> 1 `i `uc ]
 "222
-[e $ ! == _enterbuttontimercounter -> 1 `i 134  ]
+[e $ ! == _buttonclicks -> 1 `i 133  ]
 {
 "223
-[e ++ _buttontimercounter -> -> 1 `i `Vi ]
-"227
-[e $ ! || > _buttontimercounter -> 9 `i >= _buttonclicks -> 4 `i 135  ]
-{
-"228
-[e = _enterbuttontimercounter -> 0 `i ]
-"229
-[e = _buttontimercounter -> 0 `i ]
-"230
-[e = _processbuttonclicks * -> 2 `i _buttonclicks ]
-"231
-[e = _timecontrol -> _buttonclicks `uc ]
-"232
-[e = _buttonclicks -> 0 `i ]
-"233
-[e = _ledtimer -> 200 `i ]
-"234
-[e = _canstartblinking -> -> 1 `i `uc ]
-"235
-}
-[e :U 135 ]
-"236
-}
-[e :U 134 ]
-"237
+[e = _enterbuttontimercounter -> 1 `i ]
+"224
+[e = _buttonstimer -> 0 `i ]
+"225
 }
 [e :U 133 ]
-"239
-[e $ ! == _dothemagicofreset -> 1 `i 136  ]
+"226
+[e $ ! > _buttonclicks -> 4 `i 134  ]
+[e = _buttonclicks -> 4 `i ]
+[e :U 134 ]
+"227
+}
+[e :U 132 ]
+"228
+}
+[e :U 131 ]
+"229
+[e = _last_adc_state _current_adc_state ]
+"230
+}
+[e :U 125 ]
+"232
+[e $ ! >= _buttonstimer -> 300 `i 135  ]
+{
+"233
+[e = _buttonstimer -> 0 `i ]
+"236
+[e $ ! == _enterbuttontimercounter -> 1 `i 136  ]
+{
+"237
+[e ++ _buttontimercounter -> -> 1 `i `Vi ]
+"241
+[e $ ! || > _buttontimercounter -> 9 `i >= _buttonclicks -> 4 `i 137  ]
 {
 "242
-[e :U 138 ]
-[e :U 137 ]
-[e $U 138  ]
-[e :U 139 ]
+[e = _enterbuttontimercounter -> 0 `i ]
 "243
+[e = _buttontimercounter -> 0 `i ]
+"244
+[e = _processbuttonclicks * -> 2 `i _buttonclicks ]
+"245
+[e = _timecontrol -> _buttonclicks `uc ]
+"246
+[e = _buttonclicks -> 0 `i ]
+"247
+[e = _ledtimer -> 200 `i ]
+"248
+[e = _canstartblinking -> -> 1 `i `uc ]
+"249
+}
+[e :U 137 ]
+"250
 }
 [e :U 136 ]
-"244
+"251
 }
-[e $U 120  ]
-[e :U 121 ]
+[e :U 135 ]
+"253
+[e $ ! == _dothemagicofreset -> 1 `i 138  ]
+{
+"256
+[e :U 140 ]
+[e :U 139 ]
+[e $U 140  ]
+[e :U 141 ]
+"257
 }
-"245
-[e :UE 119 ]
+[e :U 138 ]
+"258
+}
+[e $U 122  ]
+[e :U 123 ]
+}
+"259
+[e :UE 121 ]
 }
