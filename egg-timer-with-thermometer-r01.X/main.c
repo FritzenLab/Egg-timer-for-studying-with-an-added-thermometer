@@ -37,49 +37,138 @@
 
 // Global variables for timer and state management
 
-int buttonpressed = 0;
-volatile int ledtimer = 0;
-volatile int buttonstimer = 0;
-// FIX: adtimer must be volatile ? modified in ISR, read in main()
-volatile int adtimer = 0;
-volatile unsigned char start = 0;
-volatile unsigned char startbutton = 0;
-volatile unsigned int adc_value = 0;
-volatile unsigned char canstartblinking = 0;
-volatile int processbuttonclicks = 0;
-volatile int buttonclicks = 0;
-int enterbuttontimercounter = 0;
-volatile int buttontimercounter = 0;
-volatile unsigned char starttimer = 0;
-volatile int counttime = 0;
-volatile unsigned char timecontrol = 0;
-volatile int finalquantity = 2000;
-volatile unsigned char finalbuzzer = 0;
-volatile int finalbuzzercounter = 0;
-volatile unsigned char buzzeron = 0;
-volatile unsigned char processstarted = 0;
-volatile int longtimecounter = 0;
-volatile int dothemagicofreset = 0;
-int thirdadc = 0;
-int secondadc = 0;
-int currentadc = 0;
-int d1 = 0;
-int d2 = 0;
-int d3 = 0;
-int last_adc_state = 0;
+// XC8 packs eight __bit objects into one byte. They can't have an initializer,
+// but they are cleared to 0 at startup.
+// https://onlinedocs.microchip.com/oxy/GUID-BB433107-FD4E-4D28-BB58-9D4A58955B1A-en-US-9/GUID-1D1337FF-1B2E-4E4A-BDF3-31254932C478.html
+volatile __bit start;
+volatile __bit canstartblinking;
+volatile __bit starttimer;
+volatile __bit finalbuzzer;
+volatile __bit buzzeron;
+volatile __bit processstarted;
+volatile __bit dothemagicofreset;
+__bit enterbuttontimercounter;
+__bit last_adc_state;
 
-// High-priority ADC reading: AN0 (GP0).
-// AN3 (GP4) is enabled as an analog input but is not selected or sampled yet.
-unsigned int Read_Adc(void) {
+// 1 byte each
+volatile unsigned char ledtimer = 0;   // only needs to reach 200
+volatile unsigned char adtimer = 0;    // only needs to reach 20
+volatile unsigned char processbuttonclicks = 0;
+volatile unsigned char buttonclicks = 0;
+volatile unsigned char buttontimercounter = 0;
+volatile unsigned char timecontrol = 0;
+volatile unsigned char longtimecounter = 0;
+unsigned char adc_value = 0;
+unsigned char currentadc = 0;
+unsigned char secondadc = 0;
+unsigned char thirdadc = 0;
+
+// These need 2 bytes
+volatile int buttonstimer = 0;
+volatile int counttime = 0;
+volatile int finalquantity = 2000;
+volatile int finalbuzzercounter = 0;
+
+// Thermometer times, in steps of ~100 ms
+#define TEMP_STEP_TICKS 111  // ~100 ms with your trim (461 * 144 / 60 = 1106 ticks/s)
+#define FLASH_ON       3     // 300 ms
+#define FLASH_OFF      3     // 300 ms
+#define ZERO_ON       10     // digit 0 = one long 1 s flash
+#define DIGIT_GAP      6     // 600 ms between tens and units
+#define CYCLE_GAP     10     // 1 s between cycles
+#define SAMPLE_STEPS 100     // new NTC reading every 10 s
+
+volatile unsigned char temptick = 0;  // already there, leave it as is
+// XC8 single-bit type:
+// https://onlinedocs.microchip.com/oxy/GUID-BB433107-FD4E-4D28-BB58-9D4A58955B1A-en-US-9/GUID-1D1337FF-1B2E-4E4A-BDF3-31254932C478.html
+volatile __bit templed;               // replaces: volatile unsigned char templed = 0;
+
+// AN0 buttons, returned as 8 bits
+// ADFM = 1: ADRESH holds bits 9-8 and ADRESL bits 7-0 (datasheet section 7)
+// https://ww1.microchip.com/downloads/en/DeviceDoc/41190G.pdf
+unsigned char Read_Adc(void) {
     ADCON0bits.CHS = 0;       // Explicitly select AN0
     __delay_us(20);           // Acquisition time after selecting AN0
 
     ADCON0bits.GO_nDONE = 1;  // Start conversion
     while (ADCON0bits.GO_nDONE);
 
-    return ((unsigned int)ADRESH << 8) | ADRESL;
+    return (unsigned char)((ADRESH << 6) | (ADRESL >> 2));
+}   
+
+// 5V--NTC--AN3--10k--GND, NTC 10k, beta 3940
+// NTC_FIRST = ADC count at 0.5 C; each entry = increase for the next degree
+// Beta equation: https://en.wikipedia.org/wiki/Thermistor#B_or_%CE%B2_parameter_equation
+#define NTC_FIRST 240
+// const data stays in flash, not RAM (XC8 User's Guide, "Objects in Program Space")
+// https://www.microchip.com/content/dam/mchp/documents/DEV/ProductDocuments/UserGuides/50002737D.pdf
+static const uint8_t ntc_step[50] = {
+    10,10,10,10,11,10,11,11,11,11,
+    11,12,11,11,12,12,11,12,11,12,
+    11,12,11,12,11,11,12,11,11,10,
+    11,11,10,10,11,10, 9,10,10, 9,
+     9, 9, 9, 8, 9, 8, 8, 8, 8, 7
+};
+
+static uint8_t Read_Temp(void) {
+    uint16_t sum = 0;
+    uint16_t threshold = NTC_FIRST;
+    uint8_t i;
+
+    // Channel select, acquisition time and GO/DONE: datasheet section 7
+    // https://ww1.microchip.com/downloads/en/DeviceDoc/41190G.pdf
+    ADCON0bits.CHS = 3;              // AN3 (GP4)
+    for (i = 0; i < 4; i++) {        // average of 4, under 1 ms in total
+        __delay_us(20);              // acquisition time
+        ADCON0bits.GO_nDONE = 1;
+        while (ADCON0bits.GO_nDONE);
+        sum += ((uint16_t)ADRESH << 8) | ADRESL;
+    }
+    sum >>= 2;
+
+    for (i = 0; i < sizeof(ntc_step); i++) {
+        if (sum < threshold) break;
+        threshold += ntc_step[i];
+    }
+    return i;                        // degrees C, 0 to 50
 }
 
+static void Temp_Step(void) {        // called every ~100 ms
+    static uint8_t temperature = 0;
+    static uint8_t sample_wait = 0;  // 0 = read now
+    static uint8_t wait = 0;         // steps left in the current on/off period
+    static uint8_t flashes = 0;      // flashes left in the current digit
+    static uint8_t units = 0;
+    static uint8_t on_units = 1;     // starts at 1 so the tens are shown first
+
+    if (sample_wait == 0) {
+        temperature = Read_Temp();
+        sample_wait = SAMPLE_STEPS;
+    }
+    sample_wait--;
+
+    if (wait != 0 && --wait != 0) return;
+
+    if (templed) {                   // a flash just ended
+        templed = 0;
+        if (flashes != 0) flashes--;
+        if (flashes != 0)  wait = FLASH_OFF;
+        else if (on_units) wait = CYCLE_GAP;
+        else               wait = DIGIT_GAP;
+    } else {                         // a pause just ended
+        if (flashes == 0) {          // load the next digit
+            on_units ^= 1;
+            if (on_units) {
+                flashes = units;
+            } else {
+                units = temperature; // latched once per cycle
+                while (units >= 10) { units -= 10; flashes++; }
+            }
+        }
+        wait = flashes ? FLASH_ON : ZERO_ON;
+        templed = 1;
+    }
+}
 // Interrupt Service Routine (ISR)
 void __interrupt() ISR() {
     if (T0IF) {
@@ -87,6 +176,7 @@ void __interrupt() ISR() {
         ledtimer++;
         buttonstimer++;
         adtimer++;
+        temptick++;
 
         if (starttimer == 1) {
             counttime++;
@@ -155,7 +245,7 @@ void __interrupt() ISR() {
                 BUZZER = 0;
             }
         } else {
-            LED = 0;
+            LED = templed;
             BUZZER = 0;
         }
 
@@ -205,16 +295,16 @@ void main(void) {
 
             // --- button edge detection at 20ms resolution ---
             // only count on low->high transition, not while held
-            int current_adc_state = (adc_value > 70) ? 1 : 0;
+            int current_adc_state = (adc_value > 17) ? 1 : 0;
 
             // stop button range (adjust to your measured voltage)
-            if (adc_value > 20 && adc_value <= 100) {
+            if (adc_value > 5 && adc_value <= 25) {
                 dothemagicofreset = 1;
             }
 
             if (current_adc_state == 1 && last_adc_state == 0) {
                 // start button range
-                if (canstartblinking == 0 && starttimer == 0 && adc_value > 100) {
+                if (canstartblinking == 0 && starttimer == 0 && adc_value > 25) {
                     buttonclicks++;
                     processstarted = 1;
 
@@ -249,7 +339,18 @@ void main(void) {
                 }
             }
         }
-
+        
+        // Thermometer only while the egg timer is untouched. A Start press sets
+        // processstarted just above, so AN3 reading stops right away.
+        if (processstarted == 0 && finalbuzzer == 0) {
+            if (temptick >= TEMP_STEP_TICKS) {
+                temptick = 0;
+                Temp_Step();
+            }
+        } else {
+            templed = 0;
+        }
+        
         if (dothemagicofreset == 1) {
             // all we do here is lock the microcontroller in a while(1)
             // loop, so the watchdog quickly resets it.

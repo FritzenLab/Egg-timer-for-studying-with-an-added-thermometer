@@ -6,10 +6,10 @@ Linker command line:
   -h+dist/default/production\egg-timer-with-thermometer-r01.X.production.sym \
   --cmf=dist/default/production\egg-timer-with-thermometer-r01.X.production.cmf \
   -z -Q12F675 \
-  -oC:\Users\Clovisf\AppData\Local\Temp\xcAs5sg.0\driver_tmp_3.o \
+  -oC:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/egg-timer-with-thermometer-r01.X.production.map \
-  --md=C:\Users\Clovisf\AppData\Local\Temp\xcAs5sg.0\driver_tmp_0.dat -E1 \
+  --md=C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler -ACODE=00h-03FEh -ASTRCODE=00h-03FEh \
   -ASTRING=00h-0FFhx3,0300h-03FEh -ACONST=00h-0FFhx3,0300h-03FEh \
   -AENTRY=00h-0FFhx3,0300h-03FEh -ABANK0=020h-05Dh -ARAM=020h-05Dh \
@@ -19,7 +19,7 @@ Linker command line:
   -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
   -preset_vec=00h,intentry=04h,sivt,init,end_init -ppowerup=CODE \
   -pcinit=CODE -pfunctab=ENTRY -posccal=03FFh -k \
-  C:\Users\Clovisf\AppData\Local\Temp\xcAs5sg.0\driver_tmp_12.o \
+  C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o \
   dist/default/production\egg-timer-with-thermometer-r01.X.production.o 
 
 Object code version is 3.11
@@ -29,47 +29,55 @@ Machine type is 12F675
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\Clovisf\AppData\Local\Temp\xcAs5sg.0\driver_tmp_12.o
+C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
                 end_init                              D        D        1        8       0
                 reset_vec                             0        0        1        0       0
                 config                             2007     2007        1        0       4
 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-                cinit                                 E        E        B        8       0
+                cinit                                 E        E        F        8       0
                 intentry                              4        4        9        8       0
                 config                             2007     2007        1        0       4
-                text2                               19D      19D      134        8       0
-                text1                               2D1      2D1       15        8       0
-                maintext                             19       19      184        8       0
-                cstackBANK0                          50       50        C       20       1
-                clrtext                             2E6      2E6        8        8       0
-                dataBANK0                            5C       5C        2       20       1
-                bssBANK0                             20       20       30       20       1
-                idataBANK0                          2EE      2EE        2        8       0
+                text4                                1D       1D       F6        8       0
+                text3                               2F0      2F0       24      5E0       0
+                text2                               26A      26A       4E        8       0
+                text1                               204      204       66        8       0
+                maintext                            113      113       F1        8       0
+                cstackBANK0                          37       37       12       20       1
+                clrtext                             314      314        8      5E0       0
+                dataBANK0                            4B       4B        3       20       1
+                bssBANK0                             20       20       17       20       1
+                bitbssBANK0                         248       49        A       20       1     8
+                strings                             2B8      2B8       38      570       0
+                idataBANK0                          31C      31C        3      5E0       0
 
 TOTAL           Name                               Link     Load   Length     Space
         CLASS   CODE           
                 end_init                              D        D        1         0
-                cinit                                 E        E        B         0
+                cinit                                 E        E        F         0
                 intentry                              4        4        9         0
                 reset_vec                             0        0        1         0
-                text2                               19D      19D      134         0
-                text1                               2D1      2D1       15         0
-                maintext                             19       19      184         0
-                clrtext                             2E6      2E6        8         0
-                idataBANK0                          2EE      2EE        2         0
+                text4                                1D       1D       F6         0
+                text3                               2F0      2F0       24         0
+                text2                               26A      26A       4E         0
+                text1                               204      204       66         0
+                maintext                            113      113       F1         0
+                clrtext                             314      314        8         0
+                idataBANK0                          31C      31C        3         0
 
         CLASS   STRCODE        
 
         CLASS   STRING         
+                strings                             2B8      2B8       38         0
 
         CLASS   CONST          
 
         CLASS   ENTRY          
 
         CLASS   BANK0          
-                cstackBANK0                          50       50        C         1
-                dataBANK0                            5C       5C        2         1
-                bssBANK0                             20       20       30         1
+                cstackBANK0                          37       37       12         1
+                dataBANK0                            4B       4B        3         1
+                bssBANK0                             20       20       17         1
+                bitbssBANK0                         248       49        A         1
 
         CLASS   RAM            
 
@@ -100,31 +108,43 @@ TOTAL           Name                               Link     Load   Length     Sp
 SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
 
                 reset_vec                      000000  000001  000001         0       0  CODE        2
-                intentry                       000004  0002EC  0002F0         8       0  CODE        2
-                bssBANK0                       000020  00003E  00005E        20       1  BANK0       1
+                intentry                       000004  0002B4  0002B8         8       0  CODE        2
+                bssBANK0                       000020  00002E  00004E        20       1  BANK0       1
+                strings                        0002B8  000038  0002F0       570       0  STRING      2
+                text3                          0002F0  00002F  00031F       5E0       0  CODE        2
 
 
 UNUSED ADDRESS RANGES
 
         Name                Unused          Largest block    Delta
+        BANK0            004E-005D             10           1
         CODE             0001-0003              3           2
-                         02F0-03FE            10F
+                         031F-03FE             E0
         CONST            0001-0003              3           2
-                         02F0-03FE             10
+                         031F-03FE             E0
         EEDATA           2100-217F             80           2
         ENTRY            0001-0003              3           2
-                         02F0-03FE             10
+                         031F-03FE             E0
         IDLOC            2000-2003              4           2
+        RAM              004E-005D             10           1
         SFR0             0000-001F             20           1
         SFR1             0080-00DD             5E           1
         STRCODE          0001-0003              3           2
-                         02F0-03FE            10F
+                         031F-03FE             E0
         STRING           0001-0003              3           2
-                         02F0-03FE             10
+                         031F-03FE             E0
 
                                   Symbol Table
 
-?_Read_Adc               cstackBANK0  0055
+Read_Temp@i              cstackBANK0  0042
+Read_Temp@sum            cstackBANK0  0040
+Read_Temp@threshold      cstackBANK0  003E
+Temp_Step@flashes        bssBANK0     0027
+Temp_Step@on_units       dataBANK0    004D
+Temp_Step@sample_wait    bssBANK0     0029
+Temp_Step@temperature    bssBANK0     002A
+Temp_Step@units          bssBANK0     0026
+Temp_Step@wait           bssBANK0     0028
 _ADCON0                  (abs)        001F
 _ADCON0bits              (abs)        001F
 _ADRESH                  (abs)        001E
@@ -134,25 +154,31 @@ _CMCON                   (abs)        0019
 _GP2                     (abs)        002A
 _GP5                     (abs)        002D
 _INTCON                  (abs)        000B
-_ISR                     text2        019D
+_ISR                     text4        001D
 _OPTION_REG              (abs)        0081
 _OSCCAL                  (abs)        0090
-_Read_Adc                text1        02D1
+_Read_Adc                text3        02F0
+_Read_Temp               text2        026A
 _T0IF                    (abs)        005A
 _TMR0                    (abs)        0001
 _TRISIO                  (abs)        0085
+_Temp_Step               text1        0204
+_Temp_Step$130           cstackBANK0  0043
 _WPU                     (abs)        0095
+__BbitbssBANK0           bitbssBANK0  07FE
 __H__absolute__          __absolute__ 0000
 __Habs1                  abs1         07FE
 __Hbank0                 bank0        07FE
 __Hbank1                 bank1        07FE
+__HbitbssBANK0           bitbssBANK0  3FF0
 __HbssBANK0              bssBANK0     07FE
-__Hcinit                 cinit        0019
+__Hcinit                 cinit        001D
 __Hclrtext               clrtext      07FE
 __Hcode                  code         07FE
 __Hcommon                common       07FE
 __Hconfig                config       2008
 __HcstackBANK0           cstackBANK0  07FE
+__HcstackCOMMON          cstackCOMMON 07FE
 __HdataBANK0             dataBANK0    07FE
 __Heeprom_data           eeprom_data  0000
 __Hend_init              end_init     000E
@@ -169,7 +195,7 @@ __Hreset_vec             reset_vec    0001
 __Hsfr0                  sfr0         07FE
 __Hsfr1                  sfr1         07FE
 __Hsivt                  sivt         000D
-__Hspace_0               (abs)        07FE
+__Hspace_0               (abs)        3FF0
 __Hspace_1               (abs)        07FE
 __Hspace_2               (abs)        07FE
 __Hspace_3               (abs)        0000
@@ -181,6 +207,7 @@ __L__absolute__          __absolute__ 0000
 __Labs1                  abs1         07FE
 __Lbank0                 bank0        07FE
 __Lbank1                 bank1        07FE
+__LbitbssBANK0           bitbssBANK0  3FF0
 __LbssBANK0              bssBANK0     07FE
 __Lcinit                 cinit        000E
 __Lclrtext               clrtext      07FE
@@ -188,6 +215,7 @@ __Lcode                  code         07FE
 __Lcommon                common       07FE
 __Lconfig                config       0000
 __LcstackBANK0           cstackBANK0  07FE
+__LcstackCOMMON          cstackCOMMON 07FE
 __LdataBANK0             dataBANK0    07FE
 __Leeprom_data           eeprom_data  0000
 __Lend_init              end_init     000D
@@ -212,8 +240,8 @@ __Lspace_4               (abs)        0000
 __Lstack                 stack        07FE
 __Lstrings               strings      07FE
 __Ltext                  text         07FE
-__S0                     (abs)        02F0
-__S1                     (abs)        005E
+__S0                     (abs)        031F
+__S1                     (abs)        004E
 __S3                     (abs)        0000
 ___heap_hi               (abs)        0000
 ___heap_lo               (abs)        0000
@@ -227,50 +255,63 @@ ___stack_hi              stack        07FE
 ___stack_lo              stack        07FE
 ___stackhi               (abs)        0000
 ___stacklo               (abs)        0000
-__end_of_ISR             text2        02D1
-__end_of_Read_Adc        text1        02E6
-__end_of__initialization cinit        0017
-__end_of_main            maintext     019D
+__end_of_ISR             text4        0113
+__end_of_Read_Adc        text3        0314
+__end_of_Read_Temp       text2        02B8
+__end_of_Temp_Step       text1        026A
+__end_of__initialization cinit        001B
+__end_of__stringtab      strings      02BE
+__end_of_main            maintext     0204
+__end_of_ntc_step        strings      02F0
 __initialization         cinit        000E
+__pbitbssBANK0           bitbssBANK0  0248
 __pbssBANK0              bssBANK0     0020
-__pcstackBANK0           cstackBANK0  0050
-__pdataBANK0             dataBANK0    005C
-__pidataBANK0            idataBANK0   02EE
+__pcstackBANK0           cstackBANK0  0037
+__pcstackCOMMON          cstackCOMMON 0000
+__pdataBANK0             dataBANK0    004B
+__pidataBANK0            idataBANK0   031C
 __pintentry              intentry     0004
-__pmaintext              maintext     0019
-__ptext1                 text1        02D1
-__ptext2                 text2        019D
-_adc_value               bssBANK0     003C
-_adtimer                 bssBANK0     003E
-_buttonclicks            bssBANK0     004E
-_buttonstimer            bssBANK0     0040
-_buttontimercounter      bssBANK0     0036
-_buzzeron                bssBANK0     0047
-_canstartblinking        bssBANK0     004B
-_counttime               bssBANK0     0034
-_currentadc              bssBANK0     0028
-_dothemagicofreset       bssBANK0     002E
-_enterbuttontimercounter bssBANK0     0038
-_finalbuzzer             bssBANK0     0048
-_finalbuzzercounter      bssBANK0     0032
-_finalquantity           dataBANK0    005C
-_last_adc_state          bssBANK0     0020
-_ledtimer                bssBANK0     0042
+__pmaintext              maintext     0113
+__pstrings               strings      02B8
+__ptext1                 text1        0204
+__ptext2                 text2        026A
+__ptext3                 text3        02F0
+__ptext4                 text4        001D
+__stringbase             strings      02BD
+__stringtab              strings      02B8
+_adc_value               bssBANK0     002F
+_adtimer                 bssBANK0     0034
+_buttonclicks            bssBANK0     0036
+_buttonstimer            bssBANK0     0024
+_buttontimercounter      bssBANK0     0032
+_buzzeron                bitbssBANK0  024D
+_canstartblinking        bitbssBANK0  0250
+_counttime               bssBANK0     0022
+_currentadc              bssBANK0     002E
+_dothemagicofreset       bitbssBANK0  024B
+_enterbuttontimercounter bitbssBANK0  024A
+_finalbuzzer             bitbssBANK0  024E
+_finalbuzzercounter      bssBANK0     0020
+_finalquantity           dataBANK0    004B
+_last_adc_state          bitbssBANK0  0249
+_ledtimer                bssBANK0     0035
 _longtimecounter         bssBANK0     0030
-_main                    maintext     0019
-_processbuttonclicks     bssBANK0     003A
-_processstarted          bssBANK0     0046
-_secondadc               bssBANK0     002A
-_start                   bssBANK0     004D
-_startbutton             bssBANK0     004C
-_starttimer              bssBANK0     004A
+_main                    maintext     0113
+_ntc_step                strings      02BE
+_processbuttonclicks     bssBANK0     0033
+_processstarted          bitbssBANK0  024C
+_secondadc               bssBANK0     002D
+_start                   bitbssBANK0  0251
+_starttimer              bitbssBANK0  024F
+_templed                 bitbssBANK0  0248
+_temptick                bssBANK0     002B
 _thirdadc                bssBANK0     002C
-_timecontrol             bssBANK0     0049
+_timecontrol             bssBANK0     0031
 btemp                    (abs)        005E
 btemp0                   (abs)        005E
 btemp1                   (abs)        005F
-clear_ram0               clrtext      02E6
-end_of_initialization    cinit        0017
+clear_ram0               clrtext      0314
+end_of_initialization    cinit        001B
 interrupt_function       intentry     0004
 intlevel0                functab      0000
 intlevel1                functab      0000
@@ -279,7 +320,7 @@ intlevel3                functab      0000
 intlevel4                functab      0000
 intlevel5                functab      0000
 ltemp0a                  (abs)        0060
-main@current_adc_state   cstackBANK0  005A
+main@current_adc_state   cstackBANK0  0047
 reset_vec                reset_vec    0000
 saved_w                  (abs)        005E
 start                    init         000D
@@ -293,14 +334,18 @@ MODULE INFORMATION
 
 Module		Function		Class		Link	Load	Size
 shared
-		__initialization		CODE           	000E	0000	9
+		__stringtab    		STRING         	02B8	0000	6
+		_ntc_step      		STRING         	02BE	0000	50
+		__initialization		CODE           	000E	0000	13
 
-shared estimated size: 9
+shared estimated size: 69
 
 main.c
-		_ISR           		CODE           	019D	0000	308
-		_main          		CODE           	0019	0000	388
-		_Read_Adc      		CODE           	02D1	0000	21
+		_ISR           		CODE           	001D	0000	246
+		_Temp_Step     		CODE           	0204	0000	102
+		_main          		CODE           	0113	0000	241
+		_Read_Adc      		CODE           	02F0	0000	36
+		_Read_Temp     		CODE           	026A	0000	78
 
-main.c estimated size: 717
+main.c estimated size: 703
 

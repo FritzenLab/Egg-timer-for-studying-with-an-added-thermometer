@@ -1711,49 +1711,129 @@ double yn(int, double);
 
 
 
-int buttonpressed = 0;
-volatile int ledtimer = 0;
-volatile int buttonstimer = 0;
 
-volatile int adtimer = 0;
-volatile unsigned char start = 0;
-volatile unsigned char startbutton = 0;
-volatile unsigned int adc_value = 0;
-volatile unsigned char canstartblinking = 0;
-volatile int processbuttonclicks = 0;
-volatile int buttonclicks = 0;
-int enterbuttontimercounter = 0;
-volatile int buttontimercounter = 0;
-volatile unsigned char starttimer = 0;
-volatile int counttime = 0;
+
+
+volatile __bit start;
+volatile __bit canstartblinking;
+volatile __bit starttimer;
+volatile __bit finalbuzzer;
+volatile __bit buzzeron;
+volatile __bit processstarted;
+volatile __bit dothemagicofreset;
+__bit enterbuttontimercounter;
+__bit last_adc_state;
+
+
+volatile unsigned char ledtimer = 0;
+volatile unsigned char adtimer = 0;
+volatile unsigned char processbuttonclicks = 0;
+volatile unsigned char buttonclicks = 0;
+volatile unsigned char buttontimercounter = 0;
 volatile unsigned char timecontrol = 0;
+volatile unsigned char longtimecounter = 0;
+unsigned char adc_value = 0;
+unsigned char currentadc = 0;
+unsigned char secondadc = 0;
+unsigned char thirdadc = 0;
+
+
+volatile int buttonstimer = 0;
+volatile int counttime = 0;
 volatile int finalquantity = 2000;
-volatile unsigned char finalbuzzer = 0;
 volatile int finalbuzzercounter = 0;
-volatile unsigned char buzzeron = 0;
-volatile unsigned char processstarted = 0;
-volatile int longtimecounter = 0;
-volatile int dothemagicofreset = 0;
-int thirdadc = 0;
-int secondadc = 0;
-int currentadc = 0;
-int d1 = 0;
-int d2 = 0;
-int d3 = 0;
-int last_adc_state = 0;
+# 81 "main.c"
+volatile unsigned char temptick = 0;
+
+
+volatile __bit templed;
 
 
 
-unsigned int Read_Adc(void) {
+
+unsigned char Read_Adc(void) {
     ADCON0bits.CHS = 0;
     _delay((unsigned long)((20)*(4000000/4000000.0)));
 
     ADCON0bits.GO_nDONE = 1;
     while (ADCON0bits.GO_nDONE);
 
-    return ((unsigned int)ADRESH << 8) | ADRESL;
+    return (unsigned char)((ADRESH << 6) | (ADRESL >> 2));
 }
 
+
+
+
+
+
+
+static const uint8_t ntc_step[50] = {
+    10,10,10,10,11,10,11,11,11,11,
+    11,12,11,11,12,12,11,12,11,12,
+    11,12,11,12,11,11,12,11,11,10,
+    11,11,10,10,11,10, 9,10,10, 9,
+     9, 9, 9, 8, 9, 8, 8, 8, 8, 7
+};
+
+static uint8_t Read_Temp(void) {
+    uint16_t sum = 0;
+    uint16_t threshold = 240;
+    uint8_t i;
+
+
+
+    ADCON0bits.CHS = 3;
+    for (i = 0; i < 4; i++) {
+        _delay((unsigned long)((20)*(4000000/4000000.0)));
+        ADCON0bits.GO_nDONE = 1;
+        while (ADCON0bits.GO_nDONE);
+        sum += ((uint16_t)ADRESH << 8) | ADRESL;
+    }
+    sum >>= 2;
+
+    for (i = 0; i < sizeof(ntc_step); i++) {
+        if (sum < threshold) break;
+        threshold += ntc_step[i];
+    }
+    return i;
+}
+
+static void Temp_Step(void) {
+    static uint8_t temperature = 0;
+    static uint8_t sample_wait = 0;
+    static uint8_t wait = 0;
+    static uint8_t flashes = 0;
+    static uint8_t units = 0;
+    static uint8_t on_units = 1;
+
+    if (sample_wait == 0) {
+        temperature = Read_Temp();
+        sample_wait = 100;
+    }
+    sample_wait--;
+
+    if (wait != 0 && --wait != 0) return;
+
+    if (templed) {
+        templed = 0;
+        if (flashes != 0) flashes--;
+        if (flashes != 0) wait = 3;
+        else if (on_units) wait = 10;
+        else wait = 6;
+    } else {
+        if (flashes == 0) {
+            on_units ^= 1;
+            if (on_units) {
+                flashes = units;
+            } else {
+                units = temperature;
+                while (units >= 10) { units -= 10; flashes++; }
+            }
+        }
+        wait = flashes ? 3 : 10;
+        templed = 1;
+    }
+}
 
 void __attribute__((picinterrupt(("")))) ISR() {
     if (T0IF) {
@@ -1761,6 +1841,7 @@ void __attribute__((picinterrupt(("")))) ISR() {
         ledtimer++;
         buttonstimer++;
         adtimer++;
+        temptick++;
 
         if (starttimer == 1) {
             counttime++;
@@ -1829,7 +1910,7 @@ void __attribute__((picinterrupt(("")))) ISR() {
                 GP2 = 0;
             }
         } else {
-            GP5 = 0;
+            GP5 = templed;
             GP2 = 0;
         }
 
@@ -1879,16 +1960,16 @@ void main(void) {
 
 
 
-            int current_adc_state = (adc_value > 70) ? 1 : 0;
+            int current_adc_state = (adc_value > 17) ? 1 : 0;
 
 
-            if (adc_value > 20 && adc_value <= 100) {
+            if (adc_value > 5 && adc_value <= 25) {
                 dothemagicofreset = 1;
             }
 
             if (current_adc_state == 1 && last_adc_state == 0) {
 
-                if (canstartblinking == 0 && starttimer == 0 && adc_value > 100) {
+                if (canstartblinking == 0 && starttimer == 0 && adc_value > 25) {
                     buttonclicks++;
                     processstarted = 1;
 
@@ -1922,6 +2003,17 @@ void main(void) {
                     canstartblinking = 1;
                 }
             }
+        }
+
+
+
+        if (processstarted == 0 && finalbuzzer == 0) {
+            if (temptick >= 111) {
+                temptick = 0;
+                Temp_Step();
+            }
+        } else {
+            templed = 0;
         }
 
         if (dothemagicofreset == 1) {
