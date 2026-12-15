@@ -791,27 +791,27 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 226:             buzzeron = 0;
 [e = _buzzeron -> -> 0 `i `b ]
 "227
-[; ;main.c: 227:             if (timecontrol == 4) finalquantity = 60 * 461;
+[; ;main.c: 227:             if (timecontrol == 4) finalquantity = 60 * 456;
 [e $ ! == -> _timecontrol `i -> 4 `i 135  ]
-[e = _finalquantity * -> 60 `i -> 461 `i ]
+[e = _finalquantity * -> 60 `i -> 456 `i ]
 [e $U 136  ]
 "228
-[; ;main.c: 228:             else if (timecontrol == 3) finalquantity = 45 * 461;
+[; ;main.c: 228:             else if (timecontrol == 3) finalquantity = 45 * 456;
 [e :U 135 ]
 [e $ ! == -> _timecontrol `i -> 3 `i 137  ]
-[e = _finalquantity * -> 45 `i -> 461 `i ]
+[e = _finalquantity * -> 45 `i -> 456 `i ]
 [e $U 138  ]
 "229
-[; ;main.c: 229:             else if (timecontrol == 2) finalquantity = 30 * 461;
+[; ;main.c: 229:             else if (timecontrol == 2) finalquantity = 30 * 456;
 [e :U 137 ]
 [e $ ! == -> _timecontrol `i -> 2 `i 139  ]
-[e = _finalquantity * -> 30 `i -> 461 `i ]
+[e = _finalquantity * -> 30 `i -> 456 `i ]
 [e $U 140  ]
 "230
-[; ;main.c: 230:             else if (timecontrol == 1) finalquantity = 15 * 461;
+[; ;main.c: 230:             else if (timecontrol == 1) finalquantity = 15 * 456;
 [e :U 139 ]
 [e $ ! == -> _timecontrol `i -> 1 `i 141  ]
-[e = _finalquantity * -> 15 `i -> 461 `i ]
+[e = _finalquantity * -> 15 `i -> 456 `i ]
 [e $U 142  ]
 "231
 [; ;main.c: 231:             else finalquantity = 0;

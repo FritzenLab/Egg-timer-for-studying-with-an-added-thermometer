@@ -1,7 +1,7 @@
 
 
 Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
-                                                                                               Mon Dec 14 20:41:44 2026
+                                                                                               Mon Dec 14 21:06:14 2026
 
 Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
      1                           	processor	12F675
@@ -1750,7 +1750,7 @@ Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1
   1731     00AA  12C9               	bcf	_buzzeron/(0+8),_buzzeron& (0+7)	;volatile
   1732     00AB                     i1l1220:
   1733                           
-  1734                           ;main.c: 227:             if (timecontrol == 4) finalquantity = 60 * 461;
+  1734                           ;main.c: 227:             if (timecontrol == 4) finalquantity = 60 * 456;
   1735     00AB  3004               	movlw	4
   1736     00AC  0631               	xorwf	_timecontrol,w	;volatile
   1737     00AD  1D03               	btfss	3,2
@@ -1760,9 +1760,9 @@ Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1
   1741     00B0  28B6               	goto	i1l1224
   1742     00B1                     u108_20:
   1743     00B1                     i1l1222:
-  1744     00B1  300C               	movlw	12
+  1744     00B1  30E0               	movlw	224
   1745     00B2  00CB               	movwf	_finalquantity	;volatile
-  1746     00B3  306C               	movlw	108
+  1746     00B3  306A               	movlw	106
   1747     00B4  00CC               	movwf	_finalquantity+1	;volatile
   1748     00B5  28D8               	goto	i1l1238
   1749     00B6                     i1l1224:
@@ -1775,9 +1775,9 @@ Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1
   1756     00BB  28C1               	goto	i1l1228
   1757     00BC                     u109_20:
   1758     00BC                     i1l1226:
-  1759     00BC  3009               	movlw	9
+  1759     00BC  3028               	movlw	40
   1760     00BD  00CB               	movwf	_finalquantity	;volatile
-  1761     00BE  3051               	movlw	81
+  1761     00BE  3050               	movlw	80
   1762     00BF  00CC               	movwf	_finalquantity+1	;volatile
   1763     00C0  28D8               	goto	i1l1238
   1764     00C1                     i1l1228:
@@ -1790,9 +1790,9 @@ Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1
   1771     00C6  28CC               	goto	i1l1232
   1772     00C7                     u110_20:
   1773     00C7                     i1l1230:
-  1774     00C7  3006               	movlw	6
+  1774     00C7  3070               	movlw	112
   1775     00C8  00CB               	movwf	_finalquantity	;volatile
-  1776     00C9  3036               	movlw	54
+  1776     00C9  3035               	movlw	53
   1777     00CA  00CC               	movwf	_finalquantity+1	;volatile
   1778     00CB  28D8               	goto	i1l1238
   1779     00CC                     i1l1232:
@@ -1804,9 +1804,9 @@ Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1
   1785     00D0  28D6               	goto	i1l1236
   1786     00D1                     u111_20:
   1787     00D1                     i1l1234:
-  1788     00D1  3003               	movlw	3
+  1788     00D1  30B8               	movlw	184
   1789     00D2  00CB               	movwf	_finalquantity	;volatile
-  1790     00D3  301B               	movlw	27
+  1790     00D3  301A               	movlw	26
   1791     00D4  00CC               	movwf	_finalquantity+1	;volatile
   1792     00D5  28D8               	goto	i1l1238
   1793     00D6                     i1l1236:
@@ -2063,7 +2063,7 @@ STACK                0      0       0      0.0%
 
 
 Microchip Technology PIC Macro Assembler V3.10 build 20250813170317 
-Symbol Table                                                                                   Mon Dec 14 20:41:44 2026
+Symbol Table                                                                                   Mon Dec 14 21:06:14 2026
 
                       pc 0002                       l90 0313                       l87 02FA  
                      l97 027B                       fsr 0004                      l103 02B7  

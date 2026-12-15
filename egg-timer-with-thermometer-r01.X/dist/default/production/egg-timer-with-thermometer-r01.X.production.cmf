@@ -11,10 +11,6 @@
 # All addresses and the length are given in unqualified hexadecimal
 # in delta units.  Any other numeric values are decimal.
 %PSECTS
-$C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-reset_vec CODE 0 0 0 1 2 1
-end_init CODE 0 D D 1 2 1
-config CONFIG 4 2007 2007 1 2 1
 $dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 cinit CODE 0 E E F 2 1
 text1 CODE 0 204 204 66 2 1
@@ -30,6 +26,10 @@ idataBANK0 CODE 0 31C 31C 3 2 1
 strings STRING 0 2B8 2B8 38 2 1
 dataBANK0 BANK0 1 4B 4B 3 1 1
 clrtext CODE 0 314 314 8 2 1
+config CONFIG 4 2007 2007 1 2 1
+$C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+reset_vec CODE 0 0 0 1 2 1
+end_init CODE 0 D D 1 2 1
 config CONFIG 4 2007 2007 1 2 1
 # %UNUSED Section
 # This section enumerates the unused ranges of each CLASS. Each entry
@@ -67,24 +67,24 @@ STRING 31F-3FE 2
 # All other numeric values are in decimal.
 %LINETAB
 $dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-E cinit CODE >393:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-E cinit CODE >396:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-E cinit CODE >512:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-F cinit CODE >513:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-10 cinit CODE >514:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-11 cinit CODE >515:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-12 cinit CODE >516:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-13 cinit CODE >517:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-14 cinit CODE >536:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-15 cinit CODE >537:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-16 cinit CODE >538:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-17 cinit CODE >539:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-18 cinit CODE >540:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-19 cinit CODE >543:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-1A cinit CODE >544:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-1B cinit CODE >550:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-1B cinit CODE >552:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-1C cinit CODE >553:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
+E cinit CODE >393:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+E cinit CODE >396:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+E cinit CODE >512:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+F cinit CODE >513:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+10 cinit CODE >514:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+11 cinit CODE >515:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+12 cinit CODE >516:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+13 cinit CODE >517:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+14 cinit CODE >536:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+15 cinit CODE >537:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+16 cinit CODE >538:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+17 cinit CODE >539:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+18 cinit CODE >540:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+19 cinit CODE >543:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+1A cinit CODE >544:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+1B cinit CODE >550:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+1B cinit CODE >552:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+1C cinit CODE >553:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
 4 intentry CODE >173:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
 1D text4 CODE >173:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
 1D text4 CODE >174:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
@@ -294,16 +294,16 @@ FF text4 CODE >245:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with
 1FD maintext CODE >352:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
 1FD maintext CODE >354:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
 202 maintext CODE >357:C:\Users\Clovisf\Documents\GitHub\Egg-timer-for-studying-with-an-added-thermometer\egg-timer-with-thermometer-r01.X\main.c
-314 clrtext CODE >523:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-314 clrtext CODE >524:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-315 clrtext CODE >525:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-315 clrtext CODE >526:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-316 clrtext CODE >527:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-317 clrtext CODE >528:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-318 clrtext CODE >529:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-319 clrtext CODE >530:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-31A clrtext CODE >531:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
-31B clrtext CODE >532:C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_1.s
+314 clrtext CODE >523:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+314 clrtext CODE >524:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+315 clrtext CODE >525:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+315 clrtext CODE >526:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+316 clrtext CODE >527:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+317 clrtext CODE >528:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+318 clrtext CODE >529:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+319 clrtext CODE >530:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+31A clrtext CODE >531:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
+31B clrtext CODE >532:C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_1.s
 # %SYMTAB Section
 # An enumeration of all symbols in the program.
 # The beginning of the section is indicated by %SYMTAB.
@@ -330,23 +330,23 @@ __L__absolute__ 0 0 ABS 0 __absolute__ -
 __Hstrings 7FE 0 ABS 0 strings -
 _T0IF 5A 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _TMR0 1 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___sp 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___sp 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 _main 226 0 CODE 0 maintext dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _secondadc 2D 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 btemp 5E 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___stack_hi 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-___stack_lo 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-start 1A 0 CODE 0 init C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___stack_hi 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+___stack_lo 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+start 1A 0 CODE 0 init C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 _finalquantity 4B 0 BANK0 1 dataBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __LidataBANK0 7FE 0 ABS 0 idataBANK0 -
 __Hpowerup 0 0 CODE 0 powerup -
 _Read_Adc 5E0 0 CODE 0 text3 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-intlevel0 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-intlevel1 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-intlevel2 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-intlevel3 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-intlevel4 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-intlevel5 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+intlevel0 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+intlevel1 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+intlevel2 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+intlevel3 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+intlevel4 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+intlevel5 0 0 ENTRY 0 functab C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 wtemp0 5E 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __Hfunctab 0 0 ENTRY 0 functab -
 _ledtimer 35 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
@@ -364,8 +364,8 @@ _INTCON B 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.pro
 _adtimer 34 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _last_adc_state 249 -1FF BANK0 1 bitbssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _OPTION_REG 81 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___stackhi 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-___stacklo 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___stackhi 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+___stacklo 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 _finalbuzzer 24E -1FF BANK0 1 bitbssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __end_of_Read_Temp 570 0 CODE 0 text2 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 start_initialization 1C 0 CODE 0 cinit dist/default/production\egg-timer-with-thermometer-r01.X.production.o
@@ -375,7 +375,7 @@ _longtimecounter 30 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-th
 clear_ram0 628 0 CODE 0 clrtext dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __pcstackBANK0 37 0 BANK0 1 cstackBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _TRISIO 85 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___int_sp 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___int_sp 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 __Hbank0 7FE 0 ABS 0 bank0 -
 __Hbank1 7FE 0 BANK1 1 bank1 -
 __Hcinit 3A 0 CODE 0 cinit -
@@ -424,7 +424,7 @@ __Hosccal 7FE 0 CODE 0 osccal -
 __end_of_ISR 226 0 CODE 0 text4 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __Lintentry 8 0 CODE 0 intentry -
 __stringtab 570 0 STRING 0 strings dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-reset_vec 0 0 CODE 0 reset_vec C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+reset_vec 0 0 CODE 0 reset_vec C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 __pdataBANK0 4B 0 BANK0 1 dataBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 ltemp0a 60 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 Temp_Step@sample_wait 29 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
@@ -439,7 +439,7 @@ __Lcommon 7FE 0 ABS 0 common -
 __Lconfig 0 0 CONFIG 4 config -
 _processbuttonclicks 33 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _currentadc 2E 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___osccal_val 7FE 0 CODE 0 osccal C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___osccal_val 7FE 0 CODE 0 osccal C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 _ADCON0bits 1F 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __end_of__stringtab 57C 0 STRING 0 strings dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __BbitbssBANK0 7FE -37F2 ABS 0 bitbssBANK0 -
@@ -469,8 +469,8 @@ __Leeprom_data 0 0 EEDATA 3 eeprom_data -
 _adc_value 2F 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __H__absolute__ 0 0 ABS 0 __absolute__ -
 __Lreset_vec 0 0 CODE 0 reset_vec -
-___heap_hi 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-___heap_lo 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___heap_hi 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+___heap_lo 0 0 ABS 0 - C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 __HbitbssBANK0 3FF0 -37F2 ABS 0 bitbssBANK0 -
 __end_of__initialization 36 0 CODE 0 cinit dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 __Lfunctab 0 0 ENTRY 0 functab -
@@ -506,8 +506,8 @@ _processstarted 24C -1FF BANK0 1 bitbssBANK0 dist/default/production\egg-timer-w
 ttemp0a 5F 0 ABS 0 - dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _buttontimercounter 32 0 BANK0 1 bssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
 _templed 248 -1FF BANK0 1 bitbssBANK0 dist/default/production\egg-timer-with-thermometer-r01.X.production.o
-___int_stack_hi 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
-___int_stack_lo 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs3mg.0\driver_tmp_12.o
+___int_stack_hi 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
+___int_stack_lo 7FE 0 STACK 2 stack C:\Users\Clovisf\AppData\Local\Temp\xcAs92o.0\driver_tmp_12.o
 # %SPLITSTAB Section
 # This section enumerates all the psect splits performed by the assembler.
 # The beginning of the section is indicated by %SPLITSTAB.

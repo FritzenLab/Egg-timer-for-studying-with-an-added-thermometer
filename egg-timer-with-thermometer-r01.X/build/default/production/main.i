@@ -1889,10 +1889,10 @@ void __attribute__((picinterrupt(("")))) ISR() {
 
             start = 0;
             buzzeron = 0;
-            if (timecontrol == 4) finalquantity = 60 * 461;
-            else if (timecontrol == 3) finalquantity = 45 * 461;
-            else if (timecontrol == 2) finalquantity = 30 * 461;
-            else if (timecontrol == 1) finalquantity = 15 * 461;
+            if (timecontrol == 4) finalquantity = 60 * 456;
+            else if (timecontrol == 3) finalquantity = 45 * 456;
+            else if (timecontrol == 2) finalquantity = 30 * 456;
+            else if (timecontrol == 1) finalquantity = 15 * 456;
             else finalquantity = 0;
 
             if (starttimer == 0 && finalbuzzer == 0) {

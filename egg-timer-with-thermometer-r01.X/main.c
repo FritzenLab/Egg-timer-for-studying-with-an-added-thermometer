@@ -18,10 +18,13 @@
 #define THERMISTOR AN3 // GP4
 
 // Tick = 256 counts * 4 (prescaler 1:4) * 1 us = 1.024 ms (4 MHz internal clock)
-// Total time = finalquantity * 144 ticks * 1.024 ms -> 407 gives ~60.015 s per minute
-// Total time = finalquantity * 144 ticks * 1.024 ms -> 407 gives ~60.015 s per minute
 // Timer0 chapter: https://ww1.microchip.com/downloads/en/DeviceDoc/41190G.pdf
-#define QTY_PER_MIN 461   // = 407 * 60 / 53 (this is trimmed chip by chip)
+#define QTY_PER_MIN 456   //this is trimmed chip by chip
+// How to trim it: starting with 456 above, start a 15 minutes timer;
+// when the buzzer goes ON and LED off (end of timing) keep note of the actual time passed;
+// then do 456 * 900 / actual tracked time (e.g 15min10sec = 910),
+// so 456 * 900 / 910 = ~451. So 451 is your new QTY_PER_MIN above.
+
 // Idle time allowed between clicks before the count is accepted.
 // Window = (CLICK_IDLE_STEPS + 1) steps of 300 ticks each. On this chip a step is ~270 ms
 // (tick ~0.9 ms, see QTY_PER_MIN), so 10 -> ~3.0 s. It would be 0.3 s per step on a true 4 MHz clock.
