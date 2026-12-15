@@ -29,6 +29,8 @@ Other used pins are:
 - Buzzer: pin 5 GP2
 - LED: pin 2 GP5
 
+![egg-timer-with-thermometer-schematic-snapshot.png](egg-timer-with-thermometer-schematic-snapshot.png)
+
 ![20261213_224406.jpg](20261213_224406.jpg)
 
 ## Firmware
