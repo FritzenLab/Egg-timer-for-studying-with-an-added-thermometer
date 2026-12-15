@@ -29,6 +29,8 @@ Other used pins are:
 - Buzzer: pin 5 GP2
 - LED: pin 2 GP5
 
+![20261213_224406.jpg](20261213_224406.jpg)
+
 ## Firmware
 
 Can be found on this Github. Modified from the original Egg timer here: [https://github.com/clovisf/FritzenLab-egg-timer](https://github.com/clovisf/FritzenLab-egg-timer "smartCard-inline")
@@ -61,15 +63,19 @@ Do 456 \* 900 / actual tracked time (e.g 15min10sec = 910), so 456 \* 900 / 910 
 
 References: -
 
+## References
+
+_TODO_
+
 ---
 
 ## License
 
 This project is provided for educational and personal use.
 
-If you use or adapt it, a reference is always appreciated 🙂
+If you use or adapt it, a reference is always appreciated.
 
 ## Author
 
 **Clóvis Fritzen**
-[FritzenLab.net](https://fritzenlab.net)
+[Linkedin](https://www.linkedin.com/in/clovis-fritzen-5a841220/)
